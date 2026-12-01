@@ -1,0 +1,22 @@
+PROJECT_NAME           = "vcalc"
+PROJECT_NUMBER         = 1.0
+PROJECT_BRIEF          = "Клиент-серверное приложение с подсистемой аутентификации"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = main.cpp \
+                         UserInterface.h UserInterface.cpp \
+                         UserDatabase.h UserDatabase.cpp \
+                         Authenticator.h Authenticator.cpp \
+                         DataProcessor.h DataProcessor.cpp \
+                         Logger.h Logger.cpp \
+                         Communicator.h Communicator.cpp \
+                         Server.h Server.cpp \
+                         Errors.h
+INPUT_ENCODING         = UTF-8
+OUTPUT_LANGUAGE        = Russian
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = YES
+SOURCE_BROWSER         = YES
