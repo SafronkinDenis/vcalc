@@ -1,9 +1,22 @@
+/**
+ * @file main.cpp
+ * @author Сафронкин Денис
+ * @version 1.0
+ * @copyright ИБСТ ПГУ
+ * @brief Точка входа программы
+ */
 #include "Errors.h"
 #include "Logger.h"
 #include "Server.h"
 #include "UserInterface.h"
 #include <iostream>
 
+/**
+ * @brief Главная функция
+ * @param argc Число аргументов
+ * @param argv Массив аргументов
+ * @return 0 — успех, 1 — критическая ошибка, 2 — ошибка интерфейса
+ */
 int main(int argc, char* argv[]) {
     UserInterface ui;
     Params params;
