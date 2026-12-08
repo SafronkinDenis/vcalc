@@ -1,0 +1,108 @@
+\doxysection{User\+Interface.\+cpp}
+\hypertarget{UserInterface_8cpp_source}{}\label{UserInterface_8cpp_source}\mbox{\hyperlink{UserInterface_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{UserInterface_8h}{UserInterface.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Errors_8h}{Errors.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <cstdlib>}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00008}00008\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00009}00009\ std::string\ expandHome(\textcolor{keyword}{const}\ std::string\&\ path)\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00010}00010\ \ \ \ \ \textcolor{keywordflow}{if}\ (path.size()\ >=\ 2\ \&\&\ path[0]\ ==\ \textcolor{charliteral}{'\string~'}\ \&\&\ path[1]\ ==\ \textcolor{charliteral}{'/'})\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00011}00011\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ home\ =\ std::getenv(\textcolor{stringliteral}{"{}HOME"{}}))}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00012}00012\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::string(home)\ +\ path.substr(1);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00013}00013\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00014}00014\ \ \ \ \ \textcolor{keywordflow}{return}\ path;}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00015}00015\ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00017}00017\ \textcolor{comment}{//\ Проверка,\ что\ строка\ —\ это\ корректный\ порт\ (число\ от\ 1\ до\ 65535)}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00018}00018\ \textcolor{keywordtype}{bool}\ isValidPort(\textcolor{keyword}{const}\ std::string\&\ s,\ uint16\_t\&\ port)\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{if}\ (s.empty())\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00020}00020\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{char}\ c\ :\ s)}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00021}00021\ \ \ \ \ \ \ \ \ if\ (!std::isdigit(static\_cast<unsigned\ char>(c)))\ return\ false;}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordtype}{long}\ v\ =\ std::strtol(s.c\_str(),\ \textcolor{keyword}{nullptr},\ 10);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{if}\ (v\ <\ 1\ ||\ v\ >\ 65535)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00024}00024\ \ \ \ \ port\ =\ \textcolor{keyword}{static\_cast<}uint16\_t\textcolor{keyword}{>}(v);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00026}00026\ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00027}00027\ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00029}\mbox{\hyperlink{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee}{00029}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee}{UserInterface::showHelp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ progName)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00030}00030\ \ \ \ \ std::cout\ <<}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Использование:\ "{}}\ <<\ progName\ <<\ \textcolor{stringliteral}{"{}\ -\/r|-\/-\/run\ [параметры]\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Параметры:\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ -\/r,\ -\/-\/run\ \ \ \ запустить\ сервер\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ -\/b\ <файл>\ \ \ \ файл\ базы\ клиентов\ \ \ \ \ (по\ умолчанию\ base.conf)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ -\/l\ <файл>\ \ \ \ файл\ журнала\ ошибок\ \ \ \ (по\ умолчанию\ errors.log)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ -\/p\ <порт>\ \ \ \ порт\ сервера\ \ \ \ \ \ \ \ \ \ \ (по\ умолчанию\ 33333)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ -\/h,\ -\/-\/help\ \ \ показать\ эту\ справку\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00038}00038\ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00040}\mbox{\hyperlink{classUserInterface_a2ca0edf905208ca310233ca4e4d0b31f}{00040}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classUserInterface_a2ca0edf905208ca310233ca4e4d0b31f}{UserInterface::parseArgs}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[],\ \mbox{\hyperlink{structParams}{Params}}\&\ params)\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00041}00041\ \ \ \ \ \textcolor{comment}{//\ Значения\ по\ умолчанию}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00042}00042\ \ \ \ \ params.\mbox{\hyperlink{structParams_a64d3da4f294855ca4813af38c8a63f69}{databaseFile}}\ =\ \textcolor{stringliteral}{"{}base.conf"{}};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00043}00043\ \ \ \ \ params.\mbox{\hyperlink{structParams_a0df9a020ab892dd684833c2ec4c2f41c}{logFile}}\ \ \ \ \ \ =\ \textcolor{stringliteral}{"{}errors.log"{}};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00044}00044\ \ \ \ \ params.\mbox{\hyperlink{structParams_aca9bfc4faa36db1532c9d5af12ec22b0}{port}}\ \ \ \ \ \ \ \ \ =\ 33333;}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00045}00045\ \ \ \ \ params.\mbox{\hyperlink{structParams_a219d70baadce7d5268708eb3b76d53f2}{run}}\ \ \ \ \ \ \ \ \ \ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00047}00047\ \ \ \ \ \textcolor{comment}{//\ Нет\ параметров\ —\ показываем\ справку}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{if}\ (argc\ <=\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee}{showHelp}}(argv[0]);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00051}00051\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{comment}{//\ Ручной\ разбор\ аргументов}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00054}00054\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 1;\ i\ <\ argc;\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ std::string\ arg(argv[i]);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arg\ ==\ \textcolor{stringliteral}{"{}-\/h"{}}\ ||\ arg\ ==\ \textcolor{stringliteral}{"{}-\/-\/help"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee}{showHelp}}(argv[0]);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arg\ ==\ \textcolor{stringliteral}{"{}-\/r"{}}\ ||\ arg\ ==\ \textcolor{stringliteral}{"{}-\/-\/run"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{structParams_a219d70baadce7d5268708eb3b76d53f2}{run}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arg\ ==\ \textcolor{stringliteral}{"{}-\/b"{}}\ ||\ arg\ ==\ \textcolor{stringliteral}{"{}-\/-\/database"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ +\ 1\ >=\ argc)}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classInterfaceError}{InterfaceError}}(\textcolor{stringliteral}{"{}Не\ указано\ значение\ для\ параметра:\ "{}}\ +\ arg);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{structParams_a64d3da4f294855ca4813af38c8a63f69}{databaseFile}}\ =\ expandHome(argv[++i]);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arg\ ==\ \textcolor{stringliteral}{"{}-\/l"{}}\ ||\ arg\ ==\ \textcolor{stringliteral}{"{}-\/-\/log"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ +\ 1\ >=\ argc)}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classInterfaceError}{InterfaceError}}(\textcolor{stringliteral}{"{}Не\ указано\ значение\ для\ параметра:\ "{}}\ +\ arg);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{structParams_a0df9a020ab892dd684833c2ec4c2f41c}{logFile}}\ =\ expandHome(argv[++i]);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arg\ ==\ \textcolor{stringliteral}{"{}-\/p"{}}\ ||\ arg\ ==\ \textcolor{stringliteral}{"{}-\/-\/port"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ +\ 1\ >=\ argc)}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classInterfaceError}{InterfaceError}}(\textcolor{stringliteral}{"{}Не\ указано\ значение\ для\ параметра:\ "{}}\ +\ arg);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ p;}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!isValidPort(argv[++i],\ p))}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classInterfaceError}{InterfaceError}}(std::string(\textcolor{stringliteral}{"{}Некорректный\ номер\ порта:\ "{}})\ +\ argv[i]);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{structParams_aca9bfc4faa36db1532c9d5af12ec22b0}{port}}\ =\ p;}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00089}00089\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00090}00090\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00091}00091\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Неизвестный\ параметр}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classInterfaceError}{InterfaceError}}(std::string(\textcolor{stringliteral}{"{}Неизвестный\ параметр:\ "{}})\ +\ arg);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00093}00093\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00095}00095\ \ \ \ \ \textcolor{comment}{//\ Если\ -\/r/-\/-\/run\ не\ указан\ —\ показываем\ справку}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00096}00096\ \ \ \ \ \textcolor{keywordflow}{if}\ (!params.\mbox{\hyperlink{structParams_a219d70baadce7d5268708eb3b76d53f2}{run}})\ \{}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Ошибка:\ не\ указан\ режим\ запуска.\ Используйте\ -\/r\ или\ -\/-\/run\(\backslash\)n\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee}{showHelp}}(argv[0]);}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00100}00100\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00102}00102\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{UserInterface_8cpp_source_l00103}00103\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>vcalc: Исходный файл Server.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">vcalc<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Клиент-серверное приложение с подсистемой аутентификации</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Server.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Server_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="Server_8h.html">Server.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;<a class="code" href="Communicator_8h.html">Communicator.h</a>&quot;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="Errors_8h.html">Errors.h</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;arpa/inet.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;cerrno&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;csignal&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;cstring&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;netinet/in.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;sys/socket.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;sys/time.h&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">volatile</span> sig_atomic_t g_stop = 0;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keywordtype">void</span> onSignal(<span class="keywordtype">int</span>) { g_stop = 1; }</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">constexpr</span> <span class="keywordtype">size_t</span>   kSaltLen       = 16;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">constexpr</span> <span class="keywordtype">size_t</span>   kHashLen       = 40;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">constexpr</span> <span class="keywordtype">size_t</span>   kMaxAuthMsg    = 512;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">constexpr</span> uint32_t kMaxVectorSize = 16u * 1024 * 1024;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span>      kClientTimeout = 30;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classServer.html#ae06a98b48594a60611496cf237fb4a43">   25</a></span><a class="code hl_function" href="classServer.html#ae06a98b48594a60611496cf237fb4a43">Server::Server</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structParams.html">Params</a>&amp; params, <a class="code hl_class" href="classLogger.html">Logger</a>&amp; log)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>: params_(params), log_(log), auth_(db_) {}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="}">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classServer.html#a4b3aa2579cb1c8cd1d069582c14d0fa6">   28</a></span><a class="code hl_function" href="classServer.html#a4b3aa2579cb1c8cd1d069582c14d0fa6">Server::~Server</a>() {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a> &gt;= 0) ::close(<a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a>);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classServer.html#a7eac07d2582fa01c2671362efa955b31">   32</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classServer.html#a7eac07d2582fa01c2671362efa955b31">Server::start</a>() {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_variable" href="classServer.html#ac4c86058883c2f64ef440df3bba15ff6">db_</a>.<a class="code hl_function" href="classUserDatabase.html#af870130159c6a48dca8302311840d1f5">load</a>(<a class="code hl_variable" href="classServer.html#a1227dd926437d5e1bc805bfb02520804">params_</a>.<a class="code hl_variable" href="structParams.html#a64d3da4f294855ca4813af38c8a63f69">databaseFile</a>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a> = ::socket(AF_INET, SOCK_STREAM, 0);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a> &lt; 0)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classNetworkError.html">NetworkError</a>(std::string(<span class="stringliteral">&quot;socket: &quot;</span>) + std::strerror(errno), <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">int</span> yes = 1;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    ::setsockopt(<a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a>, SOL_SOCKET, SO_REUSEADDR, &amp;yes, <span class="keyword">sizeof</span> yes);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    sockaddr_in addr{};</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    addr.sin_family      = AF_INET;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    addr.sin_addr.s_addr = htonl(INADDR_ANY);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    addr.sin_port        = htons(<a class="code hl_variable" href="classServer.html#a1227dd926437d5e1bc805bfb02520804">params_</a>.<a class="code hl_variable" href="structParams.html#aca9bfc4faa36db1532c9d5af12ec22b0">port</a>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">if</span> (::bind(<a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a>, <span class="keyword">reinterpret_cast&lt;</span>sockaddr*<span class="keyword">&gt;</span>(&amp;addr), <span class="keyword">sizeof</span> addr) &lt; 0)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classNetworkError.html">NetworkError</a>(std::string(<span class="stringliteral">&quot;bind: &quot;</span>) + std::strerror(errno), <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">if</span> (::listen(<a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a>, 16) &lt; 0)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classNetworkError.html">NetworkError</a>(std::string(<span class="stringliteral">&quot;listen: &quot;</span>) + std::strerror(errno), <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">struct </span>sigaction sa{};</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    sa.sa_handler = onSignal;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    sigemptyset(&amp;sa.sa_mask);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    sigaction(SIGINT, &amp;sa, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    sigaction(SIGTERM, &amp;sa, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    std::signal(SIGPIPE, SIG_IGN);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#af5bd3aa615eb67a5a49c02d8040812db">log</a>(<span class="stringliteral">&quot;Сервер запущен, порт &quot;</span> + std::to_string(<a class="code hl_variable" href="classServer.html#a1227dd926437d5e1bc805bfb02520804">params_</a>.<a class="code hl_variable" href="structParams.html#aca9bfc4faa36db1532c9d5af12ec22b0">port</a>));</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">while</span> (<a class="code hl_variable" href="classServer.html#a47ffa90071b4fd66156ca624c628f3c1">running_</a> &amp;&amp; !g_stop) {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordtype">int</span> fd = <a class="code hl_function" href="classServer.html#a65683dcb4f01d4ebfa6d8bd9c83d9b23">acceptClient</a>();</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">if</span> (fd &gt;= 0) <a class="code hl_function" href="classServer.html#a97233d02a85ec0dba09be9c4e76113bd">handleClient</a>(fd);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#af5bd3aa615eb67a5a49c02d8040812db">log</a>(<span class="stringliteral">&quot;Сервер остановлен&quot;</span>);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>}</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classServer.html#a65683dcb4f01d4ebfa6d8bd9c83d9b23">   61</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="classServer.html#a65683dcb4f01d4ebfa6d8bd9c83d9b23">Server::acceptClient</a>() {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    sockaddr_in ca{};</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    socklen_t len = <span class="keyword">sizeof</span> ca;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">int</span> fd = ::accept(<a class="code hl_variable" href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">listenFd_</a>, <span class="keyword">reinterpret_cast&lt;</span>sockaddr*<span class="keyword">&gt;</span>(&amp;ca), &amp;len);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">if</span> (fd &lt; 0) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">if</span> (errno != EINTR)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#a97c1374c260c397ea60c90308bb4781e">logError</a>(std::string(<span class="stringliteral">&quot;accept: &quot;</span>) + std::strerror(errno), <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    timeval tv{kClientTimeout, 0};</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &amp;tv, <span class="keyword">sizeof</span> tv);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    ::setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &amp;tv, <span class="keyword">sizeof</span> tv);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">return</span> fd;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
+</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classServer.html#a97233d02a85ec0dba09be9c4e76113bd">   76</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classServer.html#a97233d02a85ec0dba09be9c4e76113bd">Server::handleClient</a>(<span class="keywordtype">int</span> fd) {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_class" href="classCommunicator.html">Communicator</a> comm(fd);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordtype">char</span> buf[kMaxAuthMsg];</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        std::string msg(buf, comm.<a class="code hl_function" href="classCommunicator.html#abfc538fc878a58114349b0ae3a308b6d">receiveSome</a>(buf, <span class="keyword">sizeof</span> buf));</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">while</span> (!msg.empty() &amp;&amp; (msg.back() == <span class="charliteral">&#39;\n&#39;</span> || msg.back() == <span class="charliteral">&#39;\r&#39;</span> || msg.back() == <span class="charliteral">&#39;\0&#39;</span>))</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            msg.pop_back();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>            <span class="keywordflow">if</span> (msg.size() &lt;= kSaltLen + kHashLen)</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                <span class="keywordflow">throw</span> <a class="code hl_class" href="classAuthError.html">AuthError</a>(<span class="stringliteral">&quot;Некорректное сообщение аутентификации&quot;</span>);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            std::string hash  = msg.substr(msg.size() - kHashLen);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            std::string salt  = msg.substr(msg.size() - kHashLen - kSaltLen, kSaltLen);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            std::string login = msg.substr(0, msg.size() - kHashLen - kSaltLen);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            <a class="code hl_variable" href="classServer.html#add32dc7f29e9fab2d44836e246659eda">auth_</a>.<a class="code hl_function" href="classAuthenticator.html#a455b49466ebe66c595c1f9825595fdb0">authenticate</a>(login, salt, hash);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#af5bd3aa615eb67a5a49c02d8040812db">log</a>(<span class="stringliteral">&quot;Успешный вход: &quot;</span> + login);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        } <span class="keywordflow">catch</span> (<span class="keyword">const</span> <a class="code hl_class" href="classAuthError.html">AuthError</a>&amp; e) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#a97c1374c260c397ea60c90308bb4781e">logError</a>(e.<a class="code hl_function" href="classProgramError.html#af358c6633bff8c7cb4c7cc2782873059">what</a>(), <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            comm.<a class="code hl_function" href="classCommunicator.html#a225a6a1bd3fd4aee65181cf6abac3a59">send</a>(std::string(<span class="stringliteral">&quot;ERR&quot;</span>));</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        comm.<a class="code hl_function" href="classCommunicator.html#a225a6a1bd3fd4aee65181cf6abac3a59">send</a>(std::string(<span class="stringliteral">&quot;OK&quot;</span>));</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        uint32_t count = 0;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        comm.<a class="code hl_function" href="classCommunicator.html#a8ec7942b0decd7c7869fab66dcc58d68">receive</a>(&amp;count, <span class="keyword">sizeof</span> count);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; count; ++i) {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            uint32_t size = 0;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            comm.<a class="code hl_function" href="classCommunicator.html#a8ec7942b0decd7c7869fab66dcc58d68">receive</a>(&amp;size, <span class="keyword">sizeof</span> size);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            <span class="keywordflow">if</span> (size &gt; kMaxVectorSize)</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>                <span class="keywordflow">throw</span> <a class="code hl_class" href="classProgramError.html">ProgramError</a>(<span class="stringliteral">&quot;Слишком большой размер вектора: &quot;</span> + std::to_string(size));</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            std::vector&lt;uint32_t&gt; v(size);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="keywordflow">if</span> (size) comm.<a class="code hl_function" href="classCommunicator.html#a8ec7942b0decd7c7869fab66dcc58d68">receive</a>(v.data(), <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(size) * <span class="keyword">sizeof</span>(uint32_t));</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            uint32_t result = <a class="code hl_variable" href="classServer.html#a1eaef4a91bd99b69c681fd7fcfa89f51">processor_</a>.<a class="code hl_function" href="classDataProcessor.html#ae7b013409504a68c52053f22322f581d">calculateSumOfSquares</a>(v);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            comm.<a class="code hl_function" href="classCommunicator.html#a225a6a1bd3fd4aee65181cf6abac3a59">send</a>(&amp;result, <span class="keyword">sizeof</span> result);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#af5bd3aa615eb67a5a49c02d8040812db">log</a>(<span class="stringliteral">&quot;Клиент отключен&quot;</span>);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> <a class="code hl_class" href="classProgramError.html">ProgramError</a>&amp; e) {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#a97c1374c260c397ea60c90308bb4781e">logError</a>(e.<a class="code hl_function" href="classProgramError.html#af358c6633bff8c7cb4c7cc2782873059">what</a>(), <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; e) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <a class="code hl_variable" href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">log_</a>.<a class="code hl_function" href="classLogger.html#a97c1374c260c397ea60c90308bb4781e">logError</a>(std::string(<span class="stringliteral">&quot;Ошибка обработки клиента: &quot;</span>) + e.<a class="code hl_function" href="classProgramError.html#af358c6633bff8c7cb4c7cc2782873059">what</a>(), <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
+</div>
+<div class="ttc" id="aCommunicator_8h_html"><div class="ttname"><a href="Communicator_8h.html">Communicator.h</a></div><div class="ttdoc">Обмен данными по сокету</div></div>
+<div class="ttc" id="aErrors_8h_html"><div class="ttname"><a href="Errors_8h.html">Errors.h</a></div><div class="ttdoc">Исключения проекта</div></div>
+<div class="ttc" id="aServer_8h_html"><div class="ttname"><a href="Server_8h.html">Server.h</a></div><div class="ttdoc">Главный модуль сервера</div></div>
+<div class="ttc" id="aclassAuthError_html"><div class="ttname"><a href="classAuthError.html">AuthError</a></div><div class="ttdoc">Ошибка аутентификации</div><div class="ttdef"><b>Definition</b> <a href="Errors_8h_source.html#l00049">Errors.h:49</a></div></div>
+<div class="ttc" id="aclassAuthenticator_html_a455b49466ebe66c595c1f9825595fdb0"><div class="ttname"><a href="classAuthenticator.html#a455b49466ebe66c595c1f9825595fdb0">Authenticator::authenticate</a></div><div class="ttdeci">bool authenticate(const std::string &amp;login, const std::string &amp;salt16, const std::string &amp;hashHex) const</div><div class="ttdoc">Проверяет логин, соль и хеш</div><div class="ttdef"><b>Definition</b> <a href="Authenticator_8cpp_source.html#l00056">Authenticator.cpp:56</a></div></div>
+<div class="ttc" id="aclassCommunicator_html"><div class="ttname"><a href="classCommunicator.html">Communicator</a></div><div class="ttdoc">Приём и передача данных через сокет</div><div class="ttdef"><b>Definition</b> <a href="Communicator_8h_source.html#l00015">Communicator.h:15</a></div></div>
+<div class="ttc" id="aclassCommunicator_html_a225a6a1bd3fd4aee65181cf6abac3a59"><div class="ttname"><a href="classCommunicator.html#a225a6a1bd3fd4aee65181cf6abac3a59">Communicator::send</a></div><div class="ttdeci">void send(const void *buf, size_t len)</div><div class="ttdoc">Отправляет данные</div><div class="ttdef"><b>Definition</b> <a href="Communicator_8cpp_source.html#l00033">Communicator.cpp:33</a></div></div>
+<div class="ttc" id="aclassCommunicator_html_a8ec7942b0decd7c7869fab66dcc58d68"><div class="ttname"><a href="classCommunicator.html#a8ec7942b0decd7c7869fab66dcc58d68">Communicator::receive</a></div><div class="ttdeci">void receive(void *buf, size_t len)</div><div class="ttdoc">Принимает ровно len байт</div><div class="ttdef"><b>Definition</b> <a href="Communicator_8cpp_source.html#l00025">Communicator.cpp:25</a></div></div>
+<div class="ttc" id="aclassCommunicator_html_abfc538fc878a58114349b0ae3a308b6d"><div class="ttname"><a href="classCommunicator.html#abfc538fc878a58114349b0ae3a308b6d">Communicator::receiveSome</a></div><div class="ttdeci">size_t receiveSome(void *buf, size_t maxLen)</div><div class="ttdoc">Принимает часть данных</div><div class="ttdef"><b>Definition</b> <a href="Communicator_8cpp_source.html#l00015">Communicator.cpp:15</a></div></div>
+<div class="ttc" id="aclassDataProcessor_html_ae7b013409504a68c52053f22322f581d"><div class="ttname"><a href="classDataProcessor.html#ae7b013409504a68c52053f22322f581d">DataProcessor::calculateSumOfSquares</a></div><div class="ttdeci">uint32_t calculateSumOfSquares(const std::vector&lt; uint32_t &gt; &amp;v) const</div><div class="ttdoc">Сумма квадратов</div><div class="ttdef"><b>Definition</b> <a href="DataProcessor_8cpp_source.html#l00004">DataProcessor.cpp:4</a></div></div>
+<div class="ttc" id="aclassLogger_html"><div class="ttname"><a href="classLogger.html">Logger</a></div><div class="ttdoc">Пишет сообщения и ошибки в файл</div><div class="ttdef"><b>Definition</b> <a href="Logger_8h_source.html#l00014">Logger.h:14</a></div></div>
+<div class="ttc" id="aclassLogger_html_a97c1374c260c397ea60c90308bb4781e"><div class="ttname"><a href="classLogger.html#a97c1374c260c397ea60c90308bb4781e">Logger::logError</a></div><div class="ttdeci">void logError(const std::string &amp;message, bool critical=false)</div><div class="ttdoc">Записывает ошибку</div><div class="ttdef"><b>Definition</b> <a href="Logger_8cpp_source.html#l00027">Logger.cpp:27</a></div></div>
+<div class="ttc" id="aclassLogger_html_af5bd3aa615eb67a5a49c02d8040812db"><div class="ttname"><a href="classLogger.html#af5bd3aa615eb67a5a49c02d8040812db">Logger::log</a></div><div class="ttdeci">void log(const std::string &amp;message)</div><div class="ttdoc">Записывает сообщение (INFO)</div><div class="ttdef"><b>Definition</b> <a href="Logger_8cpp_source.html#l00031">Logger.cpp:31</a></div></div>
+<div class="ttc" id="aclassNetworkError_html"><div class="ttname"><a href="classNetworkError.html">NetworkError</a></div><div class="ttdoc">Сетевая ошибка</div><div class="ttdef"><b>Definition</b> <a href="Errors_8h_source.html#l00046">Errors.h:46</a></div></div>
+<div class="ttc" id="aclassProgramError_html"><div class="ttname"><a href="classProgramError.html">ProgramError</a></div><div class="ttdoc">Базовое исключение проекта</div><div class="ttdef"><b>Definition</b> <a href="Errors_8h_source.html#l00015">Errors.h:15</a></div></div>
+<div class="ttc" id="aclassProgramError_html_af358c6633bff8c7cb4c7cc2782873059"><div class="ttname"><a href="classProgramError.html#af358c6633bff8c7cb4c7cc2782873059">ProgramError::what</a></div><div class="ttdeci">const char * what() const noexcept override</div><div class="ttdoc">Текст ошибки</div><div class="ttdef"><b>Definition</b> <a href="Errors_8h_source.html#l00028">Errors.h:28</a></div></div>
+<div class="ttc" id="aclassServer_html_a1227dd926437d5e1bc805bfb02520804"><div class="ttname"><a href="classServer.html#a1227dd926437d5e1bc805bfb02520804">Server::params_</a></div><div class="ttdeci">Params params_</div><div class="ttdoc">Параметры запуска</div><div class="ttdef"><b>Definition</b> <a href="Server_8h_source.html#l00049">Server.h:49</a></div></div>
+<div class="ttc" id="aclassServer_html_a1eaef4a91bd99b69c681fd7fcfa89f51"><div class="ttname"><a href="classServer.html#a1eaef4a91bd99b69c681fd7fcfa89f51">Server::processor_</a></div><div class="ttdeci">DataProcessor processor_</div><div class="ttdoc">Вычислитель</div><div class="ttdef"><b>Definition</b> <a href="Server_8h_source.html#l00053">Server.h:53</a></div></div>
+<div class="ttc" id="aclassServer_html_a47ffa90071b4fd66156ca624c628f3c1"><div class="ttname"><a href="classServer.html#a47ffa90071b4fd66156ca624c628f3c1">Server::running_</a></div><div class="ttdeci">bool running_</div><div class="ttdoc">Сервер работает</div><div class="ttdef"><b>Definition</b> <a href="Server_8h_source.html#l00055">Server.h:55</a></div></div>
+<div class="ttc" id="aclassServer_html_a4b3aa2579cb1c8cd1d069582c14d0fa6"><div class="ttname"><a href="classServer.html#a4b3aa2579cb1c8cd1d069582c14d0fa6">Server::~Server</a></div><div class="ttdeci">~Server()</div><div class="ttdoc">Деструктор (закрывает сокет)</div><div class="ttdef"><b>Definition</b> <a href="Server_8cpp_source.html#l00028">Server.cpp:28</a></div></div>
+<div class="ttc" id="aclassServer_html_a65683dcb4f01d4ebfa6d8bd9c83d9b23"><div class="ttname"><a href="classServer.html#a65683dcb4f01d4ebfa6d8bd9c83d9b23">Server::acceptClient</a></div><div class="ttdeci">int acceptClient()</div><div class="ttdoc">Принимает клиента</div><div class="ttdef"><b>Definition</b> <a href="Server_8cpp_source.html#l00061">Server.cpp:61</a></div></div>
+<div class="ttc" id="aclassServer_html_a7eac07d2582fa01c2671362efa955b31"><div class="ttname"><a href="classServer.html#a7eac07d2582fa01c2671362efa955b31">Server::start</a></div><div class="ttdeci">void start()</div><div class="ttdoc">Запускает сервер</div><div class="ttdef"><b>Definition</b> <a href="Server_8cpp_source.html#l00032">Server.cpp:32</a></div></div>
+<div class="ttc" id="aclassServer_html_a97233d02a85ec0dba09be9c4e76113bd"><div class="ttname"><a href="classServer.html#a97233d02a85ec0dba09be9c4e76113bd">Server::handleClient</a></div><div class="ttdeci">void handleClient(int fd)</div><div class="ttdoc">Обрабатывает клиента</div><div class="ttdef"><b>Definition</b> <a href="Server_8cpp_source.html#l00076">Server.cpp:76</a></div></div>
+<div class="ttc" id="aclassServer_html_aa4be32f86b9b0e559b3272deb583f2d4"><div class="ttname"><a href="classServer.html#aa4be32f86b9b0e559b3272deb583f2d4">Server::log_</a></div><div class="ttdeci">Logger &amp; log_</div><div class="ttdoc">Журнал</div><div class="ttdef"><b>Definition</b> <a href="Server_8h_source.html#l00050">Server.h:50</a></div></div>
+<div class="ttc" id="aclassServer_html_ac4c86058883c2f64ef440df3bba15ff6"><div class="ttname"><a href="classServer.html#ac4c86058883c2f64ef440df3bba15ff6">Server::db_</a></div><div class="ttdeci">UserDatabase db_</div><div class="ttdoc">База клиентов</div><div class="ttdef"><b>Definition</b> <a href="Server_8h_source.html#l00051">Server.h:51</a></div></div>
+<div class="ttc" id="aclassServer_html_add32dc7f29e9fab2d44836e246659eda"><div class="ttname"><a href="classServer.html#add32dc7f29e9fab2d44836e246659eda">Server::auth_</a></div><div class="ttdeci">Authenticator auth_</div><div class="ttdoc">Аутентификация</div><div class="ttdef"><b>Definition</b> <a href="Server_8h_source.html#l00052">Server.h:52</a></div></div>
+<div class="ttc" id="aclassServer_html_ae06a98b48594a60611496cf237fb4a43"><div class="ttname"><a href="classServer.html#ae06a98b48594a60611496cf237fb4a43">Server::Server</a></div><div class="ttdeci">Server(const Params &amp;params, Logger &amp;log)</div><div class="ttdoc">Конструктор</div><div class="ttdef"><b>Definition</b> <a href="Server_8cpp_source.html#l00025">Server.cpp:25</a></div></div>
+<div class="ttc" id="aclassServer_html_af4839b11028da01f3c6fe1c871bc8ea5"><div class="ttname"><a href="classServer.html#af4839b11028da01f3c6fe1c871bc8ea5">Server::listenFd_</a></div><div class="ttdeci">int listenFd_</div><div class="ttdoc">Слушающий сокет</div><div class="ttdef"><b>Definition</b> <a href="Server_8h_source.html#l00054">Server.h:54</a></div></div>
+<div class="ttc" id="aclassUserDatabase_html_af870130159c6a48dca8302311840d1f5"><div class="ttname"><a href="classUserDatabase.html#af870130159c6a48dca8302311840d1f5">UserDatabase::load</a></div><div class="ttdeci">bool load(const std::string &amp;filename)</div><div class="ttdoc">Загружает базу из файла</div><div class="ttdef"><b>Definition</b> <a href="UserDatabase_8cpp_source.html#l00005">UserDatabase.cpp:5</a></div></div>
+<div class="ttc" id="astructParams_html"><div class="ttname"><a href="structParams.html">Params</a></div><div class="ttdoc">Параметры запуска сервера</div><div class="ttdef"><b>Definition</b> <a href="UserInterface_8h_source.html#l00015">UserInterface.h:15</a></div></div>
+<div class="ttc" id="astructParams_html_a64d3da4f294855ca4813af38c8a63f69"><div class="ttname"><a href="structParams.html#a64d3da4f294855ca4813af38c8a63f69">Params::databaseFile</a></div><div class="ttdeci">std::string databaseFile</div><div class="ttdoc">Файл базы клиентов</div><div class="ttdef"><b>Definition</b> <a href="UserInterface_8h_source.html#l00016">UserInterface.h:16</a></div></div>
+<div class="ttc" id="astructParams_html_aca9bfc4faa36db1532c9d5af12ec22b0"><div class="ttname"><a href="structParams.html#aca9bfc4faa36db1532c9d5af12ec22b0">Params::port</a></div><div class="ttdeci">uint16_t port</div><div class="ttdoc">Порт</div><div class="ttdef"><b>Definition</b> <a href="UserInterface_8h_source.html#l00018">UserInterface.h:18</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

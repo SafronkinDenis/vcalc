@@ -1,0 +1,37 @@
+<map id="main.cpp" name="main.cpp">
+<area shape="rect" id="Node000001" title="Точка входа программы" alt="" coords="270,5,353,31"/>
+<area shape="rect" id="Node000002" href="$Errors_8h.html" title="Исключения проекта" alt="" coords="94,79,166,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="283,33,173,76,171,71,281,28"/>
+<area shape="rect" id="Node000005" href="$Logger_8h.html" title="Журнал работы сервера" alt="" coords="167,152,245,177"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="305,33,225,142,220,139,301,30"/>
+<area shape="rect" id="Node000006" href="$Server_8h.html" title="Главный модуль сервера" alt="" coords="349,79,423,104"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="325,29,366,67,362,71,321,33"/>
+<area shape="rect" id="Node000013" href="$UserInterface_8h.html" title="Разбор параметров командной строки" alt="" coords="269,152,391,177"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="316,31,329,138,324,139,310,31"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="447,79,527,104"/>
+<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="341,28,447,71,445,76,339,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,92,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="119,106,74,145,70,141,115,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="290,299,349,324"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="134,104,141,138,158,176,187,212,221,243,288,289,285,294,218,247,183,215,153,179,136,140,129,105"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="217,176,304,286,300,290,213,179"/>
+<area shape="poly" id="edge15_Node000006_Node000005" title=" " alt="" coords="358,107,249,149,247,144,356,102"/>
+<area shape="rect" id="Node000007" href="$Authenticator_8h.html" title="Аутентификация клиентов" alt="" coords="567,152,688,177"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="424,101,576,146,575,151,423,106"/>
+<area shape="rect" id="Node000008" href="$UserDatabase_8h.html" title="База клиентов (логин:пароль)" alt="" coords="587,225,713,251"/>
+<area shape="poly" id="edge16_Node000006_Node000008" title=" " alt="" coords="424,99,436,101,496,107,576,113,652,124,682,135,703,150,709,168,705,186,693,203,678,218,674,214,689,200,700,184,704,168,699,154,679,140,651,129,575,118,496,113,435,107,423,104"/>
+<area shape="rect" id="Node000010" href="$DataProcessor_8h.html" title="Вычисление суммы квадратов" alt="" coords="416,152,543,177"/>
+<area shape="poly" id="edge12_Node000006_Node000010" title=" " alt="" coords="403,102,455,141,452,146,399,106"/>
+<area shape="poly" id="edge17_Node000006_Node000013" title=" " alt="" coords="379,106,350,143,345,140,375,103"/>
+<area shape="poly" id="edge11_Node000007_Node000004" title=" " alt="" coords="618,180,579,216,525,253,483,272,440,286,363,305,362,300,439,281,481,267,522,248,576,211,614,176"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="634,177,645,211,640,213,629,178"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="597,253,362,304,361,298,596,248"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="625,299,675,324"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="653,251,653,285,647,285,647,251"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="357,225,423,251"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="467,179,417,219,414,214,463,175"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="448,225,511,251"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="482,178,482,212,477,212,477,178"/>
+<area shape="poly" id="edge19_Node000013_Node000004" title=" " alt="" coords="332,178,324,285,319,285,326,178"/>
+<area shape="poly" id="edge18_Node000013_Node000011" title=" " alt="" coords="342,176,374,213,369,217,338,179"/>
+</map>

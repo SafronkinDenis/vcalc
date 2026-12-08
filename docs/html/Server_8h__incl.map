@@ -1,0 +1,26 @@
+<map id="Server.h" name="Server.h">
+<area shape="rect" id="Node000001" title="Главный модуль сервера" alt="" coords="207,5,282,31"/>
+<area shape="rect" id="Node000002" href="$Authenticator_8h.html" title="Аутентификация клиентов" alt="" coords="36,79,157,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,33,134,75,132,70,220,28"/>
+<area shape="rect" id="Node000003" href="$UserDatabase_8h.html" title="База клиентов (логин:пароль)" alt="" coords="5,152,132,177"/>
+<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="208,27,103,46,54,61,37,71,26,80,20,95,24,110,46,141,42,144,19,112,15,94,21,77,34,66,52,56,102,41,207,21"/>
+<area shape="rect" id="Node000006" href="$DataProcessor_8h.html" title="Вычисление суммы квадратов" alt="" coords="181,79,308,104"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="247,31,247,65,242,65,242,31"/>
+<area shape="rect" id="Node000009" href="$Logger_8h.html" title="Журнал работы сервера" alt="" coords="447,152,525,177"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="282,16,325,18,376,27,426,45,449,59,469,77,479,91,485,107,490,138,484,139,480,108,474,93,465,80,446,64,424,50,374,32,325,23,282,21"/>
+<area shape="rect" id="Node000010" href="$UserInterface_8h.html" title="Разбор параметров командной строки" alt="" coords="333,79,455,104"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="270,28,358,70,356,75,268,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="95,105,81,140,76,138,90,103"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="255,225,314,251"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="111,102,198,175,256,215,253,220,195,179,108,106"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="43,225,94,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="71,178,71,212,66,212,66,178"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="104,175,243,220,241,225,103,180"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="295,152,362,177"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="260,102,306,141,303,145,256,106"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="208,152,271,177"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="246,105,244,139,239,138,241,104"/>
+<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="455,180,328,224,326,219,453,175"/>
+<area shape="poly" id="edge14_Node000010_Node000005" title=" " alt="" coords="397,104,392,139,386,160,376,179,353,203,326,221,323,217,349,199,372,176,381,158,387,138,391,104"/>
+<area shape="poly" id="edge13_Node000010_Node000007" title=" " alt="" coords="385,106,350,144,347,140,381,103"/>
+</map>

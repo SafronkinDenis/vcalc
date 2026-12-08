@@ -1,0 +1,28 @@
+\doxysection{Errors.\+h}
+\hypertarget{Errors_8h_source}{}\label{Errors_8h_source}\mbox{\hyperlink{Errors_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00008}00008\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <exception>}}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00015}\mbox{\hyperlink{classProgramError}{00015}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classProgramError}{ProgramError}}\ :\ \textcolor{keyword}{public}\ std::exception\ \{}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00016}00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00022}\mbox{\hyperlink{classProgramError_af716e12dc0f876d8ecbec3cac174f577}{00022}}\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classProgramError_af716e12dc0f876d8ecbec3cac174f577}{ProgramError}}(std::string\ message,\ \textcolor{keywordtype}{bool}\ critical\ =\ \textcolor{keyword}{false})}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00023}00023\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classProgramError_a83c989eceaa47970e9be05e77d441e97}{message\_}}(std::move(message)),\ \mbox{\hyperlink{classProgramError_ad7d0ca1a2f45709c733fa4b16d586bbd}{critical\_}}(critical)\ \{\}}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00028}\mbox{\hyperlink{classProgramError_af358c6633bff8c7cb4c7cc2782873059}{00028}}\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{classProgramError_af358c6633bff8c7cb4c7cc2782873059}{what}}()\ const\ noexcept\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classProgramError_a83c989eceaa47970e9be05e77d441e97}{message\_}}.c\_str();\ \}}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00033}\mbox{\hyperlink{classProgramError_a73f90b6e568c5bd2c33b5b9cceca55fa}{00033}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classProgramError_a73f90b6e568c5bd2c33b5b9cceca55fa}{isCritical}}()\ const\ noexcept\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classProgramError_ad7d0ca1a2f45709c733fa4b16d586bbd}{critical\_}};\ \}}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00034}00034\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00035}\mbox{\hyperlink{classProgramError_a83c989eceaa47970e9be05e77d441e97}{00035}}\ \ \ \ \ std::string\ \mbox{\hyperlink{classProgramError_a83c989eceaa47970e9be05e77d441e97}{message\_}};\ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00036}\mbox{\hyperlink{classProgramError_ad7d0ca1a2f45709c733fa4b16d586bbd}{00036}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classProgramError_ad7d0ca1a2f45709c733fa4b16d586bbd}{critical\_}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00037}00037\ \};}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00040}\mbox{\hyperlink{classIOError}{00040}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classIOError}{IOError}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classProgramError}{ProgramError}}\ \{\ \textcolor{keyword}{public}:\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classProgramError_af716e12dc0f876d8ecbec3cac174f577}{ProgramError::ProgramError}};\ \};}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00043}\mbox{\hyperlink{classInterfaceError}{00043}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classInterfaceError}{InterfaceError}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classProgramError}{ProgramError}}\ \{\ \textcolor{keyword}{public}:\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classProgramError_af716e12dc0f876d8ecbec3cac174f577}{ProgramError::ProgramError}};\ \};}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00046}\mbox{\hyperlink{classNetworkError}{00046}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classNetworkError}{NetworkError}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classProgramError}{ProgramError}}\ \{\ \textcolor{keyword}{public}:\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classProgramError_af716e12dc0f876d8ecbec3cac174f577}{ProgramError::ProgramError}};\ \};}
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{Errors_8h_source_l00049}\mbox{\hyperlink{classAuthError}{00049}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAuthError}{AuthError}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classProgramError}{ProgramError}}\ \{\ \textcolor{keyword}{public}:\ \textcolor{keyword}{using\ }\mbox{\hyperlink{classProgramError_af716e12dc0f876d8ecbec3cac174f577}{ProgramError::ProgramError}};\ \};}
+
+\end{DoxyCode}

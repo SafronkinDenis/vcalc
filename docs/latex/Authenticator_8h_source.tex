@@ -1,0 +1,21 @@
+\doxysection{Authenticator.\+h}
+\hypertarget{Authenticator_8h_source}{}\label{Authenticator_8h_source}\mbox{\hyperlink{Authenticator_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00008}00008\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{UserDatabase_8h}{UserDatabase.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00015}\mbox{\hyperlink{classAuthenticator}{00015}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classAuthenticator}{Authenticator}}\ \{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00016}00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00021}\mbox{\hyperlink{classAuthenticator_a61221bc260890c19264fa095a82f1769}{00021}}\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classAuthenticator_a61221bc260890c19264fa095a82f1769}{Authenticator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classUserDatabase}{UserDatabase}}\&\ db)\ :\ \mbox{\hyperlink{classAuthenticator_a0a4b1ceeda18304405a969266dfb1362}{db\_}}(db)\ \{\}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00031}00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAuthenticator_a455b49466ebe66c595c1f9825595fdb0}{authenticate}}(\textcolor{keyword}{const}\ std::string\&\ login,\ \textcolor{keyword}{const}\ std::string\&\ salt16,}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00032}00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ hashHex)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00039}00039\ \ \ \ \ \textcolor{keyword}{static}\ std::string\ \mbox{\hyperlink{classAuthenticator_a9f92323aa7456cb0519c3d0f01bce91b}{calculateSHA1}}(\textcolor{keyword}{const}\ std::string\&\ data);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00040}00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00041}\mbox{\hyperlink{classAuthenticator_a0a4b1ceeda18304405a969266dfb1362}{00041}}\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classUserDatabase}{UserDatabase}}\&\ \mbox{\hyperlink{classAuthenticator_a0a4b1ceeda18304405a969266dfb1362}{db\_}};\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8h_source_l00042}00042\ \};}
+
+\end{DoxyCode}

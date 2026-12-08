@@ -1,0 +1,84 @@
+\doxysection{Класс User\+Interface}
+\hypertarget{classUserInterface}{}\label{classUserInterface}\index{UserInterface@{UserInterface}}
+
+
+Разбор аргументов командной строки  
+
+
+
+
+{\ttfamily \#include $<$User\+Interface.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classUserInterface_a2ca0edf905208ca310233ca4e4d0b31f}{parse\+Args}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]}, \mbox{\hyperlink{structParams}{Params}} \&params)
+\begin{DoxyCompactList}\small\item\em Разбирает аргументы \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee}{show\+Help}} (const char \texorpdfstring{$\ast$}{*}prog\+Name) const
+\begin{DoxyCompactList}\small\item\em Выводит справку \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Разбор аргументов командной строки 
+
+См. определение в файле \mbox{\hyperlink{UserInterface_8h_source}{User\+Interface.\+h}} строка \mbox{\hyperlink{UserInterface_8h_source_l00025}{25}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{classUserInterface_a2ca0edf905208ca310233ca4e4d0b31f}\label{classUserInterface_a2ca0edf905208ca310233ca4e4d0b31f} 
+\index{UserInterface@{UserInterface}!parseArgs@{parseArgs}}
+\index{parseArgs@{parseArgs}!UserInterface@{UserInterface}}
+\doxysubsubsection{\texorpdfstring{parseArgs()}{parseArgs()}}
+{\footnotesize\ttfamily bool User\+Interface\+::parse\+Args (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}}]{argv\mbox{[}$\,$\mbox{]},  }\item[{\mbox{\hyperlink{structParams}{Params}} \&}]{params }\end{DoxyParamCaption})}
+
+
+
+Разбирает аргументы 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em argc} & Число аргументов \\
+\hline
+{\em argv} & Массив аргументов \\
+\hline
+{\em params} & Куда сохранить параметры \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true, если можно запускать сервер 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classInterfaceError}{Interface\+Error}} & При неверном параметре \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{UserInterface_8cpp_source}{User\+Interface.\+cpp}} строка \mbox{\hyperlink{UserInterface_8cpp_source_l00040}{40}}
+
+\Hypertarget{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee}\label{classUserInterface_a84a3067ad1b5045ee191a7e93ec8b1ee} 
+\index{UserInterface@{UserInterface}!showHelp@{showHelp}}
+\index{showHelp@{showHelp}!UserInterface@{UserInterface}}
+\doxysubsubsection{\texorpdfstring{showHelp()}{showHelp()}}
+{\footnotesize\ttfamily void User\+Interface\+::show\+Help (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{prog\+Name }\end{DoxyParamCaption}) const}
+
+
+
+Выводит справку 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em prog\+Name} & Имя программы \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{UserInterface_8cpp_source}{User\+Interface.\+cpp}} строка \mbox{\hyperlink{UserInterface_8cpp_source_l00029}{29}}
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{UserInterface_8h}{User\+Interface.\+h}}\item 
+\mbox{\hyperlink{UserInterface_8cpp}{User\+Interface.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,13 @@
+<map id="ProgramError" name="ProgramError">
+<area shape="rect" id="Node000001" title="Базовое исключение проекта" alt="" coords="147,79,255,104"/>
+<area shape="rect" id="Node000003" href="$classAuthError.html" title="Ошибка аутентификации" alt="" coords="5,152,88,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,112,73,154,71,149,163,107"/>
+<area shape="rect" id="Node000004" href="$classIOError.html" title="Ошибка работы с файлами" alt="" coords="112,152,179,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,117,156,154,152,150,181,113"/>
+<area shape="rect" id="Node000005" href="$classInterfaceError.html" title="Ошибка параметров командной строки" alt="" coords="203,152,314,177"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="221,113,251,150,247,154,217,116"/>
+<area shape="rect" id="Node000006" href="$classNetworkError.html" title="Сетевая ошибка" alt="" coords="338,152,446,177"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="246,106,362,149,360,154,244,111"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="144,5,259,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,44,204,79,199,79,199,44"/>
+</map>

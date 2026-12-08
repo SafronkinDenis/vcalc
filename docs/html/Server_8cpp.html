@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>vcalc: Файл Server.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">vcalc<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Клиент-серверное приложение с подсистемой аутентификации</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">Файл Server.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Server_8h_source.html">Server.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Communicator_8h_source.html">Communicator.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Errors_8h_source.html">Errors.h</a>&quot;</code><br />
+<code>#include &lt;arpa/inet.h&gt;</code><br />
+<code>#include &lt;cerrno&gt;</code><br />
+<code>#include &lt;csignal&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;netinet/in.h&gt;</code><br />
+<code>#include &lt;sys/socket.h&gt;</code><br />
+<code>#include &lt;sys/time.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для Server.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="Server_8cpp__incl.png" border="0" usemap="#aServer_8cpp" alt=""/></div>
+<map name="aServer_8cpp" id="aServer_8cpp">
+<area shape="rect" title=" " alt="" coords="1023,5,1113,31"/>
+<area shape="rect" href="Server_8h.html" title="Главный модуль сервера" alt="" coords="220,79,295,104"/>
+<area shape="poly" title=" " alt="" coords="1022,26,309,88,308,83,1022,21"/>
+<area shape="rect" title=" " alt="" coords="447,225,513,251"/>
+<area shape="poly" title=" " alt="" coords="1023,24,929,29,814,40,705,56,662,68,631,81,605,102,592,125,579,151,558,179,510,219,507,215,554,176,575,148,587,122,601,99,628,76,660,63,704,51,814,34,929,24,1022,18"/>
+<area shape="rect" title=" " alt="" coords="561,225,623,251"/>
+<area shape="poly" title=" " alt="" coords="1023,23,934,27,827,37,727,54,688,66,660,81,634,110,615,145,604,181,598,213,592,211,599,180,610,143,629,107,657,77,686,61,725,49,826,32,933,22,1022,18"/>
+<area shape="rect" href="Communicator_8h.html" title="Обмен данными по сокету" alt="" coords="670,79,799,104"/>
+<area shape="poly" title=" " alt="" coords="1023,32,802,78,801,73,1022,26"/>
+<area shape="rect" href="Errors_8h.html" title="Исключения проекта" alt="" coords="824,79,896,104"/>
+<area shape="poly" title=" " alt="" coords="1035,33,908,77,906,72,1034,28"/>
+<area shape="rect" title=" " alt="" coords="921,79,1013,104"/>
+<area shape="poly" title=" " alt="" coords="1053,33,996,73,993,68,1050,28"/>
+<area shape="rect" title=" " alt="" coords="1037,79,1099,104"/>
+<area shape="poly" title=" " alt="" coords="1071,31,1071,65,1065,65,1065,31"/>
+<area shape="rect" title=" " alt="" coords="1123,79,1191,104"/>
+<area shape="poly" title=" " alt="" coords="1084,29,1134,68,1130,72,1081,33"/>
+<area shape="rect" title=" " alt="" coords="1216,79,1283,104"/>
+<area shape="poly" title=" " alt="" coords="1098,28,1208,71,1206,76,1096,33"/>
+<area shape="rect" title=" " alt="" coords="1307,79,1403,104"/>
+<area shape="poly" title=" " alt="" coords="1114,28,1296,73,1295,78,1113,33"/>
+<area shape="rect" title=" " alt="" coords="1427,79,1530,104"/>
+<area shape="poly" title=" " alt="" coords="1114,24,1414,76,1413,81,1113,30"/>
+<area shape="rect" title=" " alt="" coords="1555,79,1645,104"/>
+<area shape="poly" title=" " alt="" coords="1114,21,1297,42,1541,76,1541,81,1296,47,1114,27"/>
+<area shape="rect" title=" " alt="" coords="1669,79,1744,104"/>
+<area shape="poly" title=" " alt="" coords="1114,19,1342,37,1496,54,1656,76,1655,81,1495,59,1342,43,1113,25"/>
+<area shape="rect" href="Authenticator_8h.html" title="Аутентификация клиентов" alt="" coords="123,152,245,177"/>
+<area shape="poly" title=" " alt="" coords="247,106,208,144,204,140,243,102"/>
+<area shape="rect" href="UserDatabase_8h.html" title="База клиентов (логин:пароль)" alt="" coords="115,225,242,251"/>
+<area shape="poly" title=" " alt="" coords="221,99,192,105,162,115,135,131,113,153,109,170,115,186,130,202,147,216,144,220,126,206,111,189,103,170,108,151,131,127,160,110,191,100,219,94"/>
+<area shape="rect" href="DataProcessor_8h.html" title="Вычисление суммы квадратов" alt="" coords="417,152,543,177"/>
+<area shape="poly" title=" " alt="" coords="294,101,432,145,430,150,292,107"/>
+<area shape="rect" href="Logger_8h.html" title="Журнал работы сервера" alt="" coords="5,225,83,251"/>
+<area shape="poly" title=" " alt="" coords="220,103,162,121,131,136,103,154,76,183,57,214,53,212,72,180,100,150,129,131,160,116,219,98"/>
+<area shape="rect" href="UserInterface_8h.html" title="Разбор параметров командной строки" alt="" coords="269,152,392,177"/>
+<area shape="poly" title=" " alt="" coords="271,102,311,140,307,144,268,106"/>
+<area shape="poly" title=" " alt="" coords="186,178,183,212,178,212,180,177"/>
+<area shape="rect" title=" " alt="" coords="276,299,335,324"/>
+<area shape="poly" title=" " alt="" coords="202,175,228,197,255,224,278,255,296,285,291,288,274,258,251,227,225,201,198,180"/>
+<area shape="rect" title=" " alt="" coords="153,299,204,324"/>
+<area shape="poly" title=" " alt="" coords="181,251,181,285,176,285,176,251"/>
+<area shape="poly" title=" " alt="" coords="200,248,274,289,271,294,198,253"/>
+<area shape="poly" title=" " alt="" coords="483,178,483,212,477,212,477,178"/>
+<area shape="poly" title=" " alt="" coords="499,175,563,215,560,220,497,180"/>
+<area shape="poly" title=" " alt="" coords="84,247,263,296,262,301,82,252"/>
+<area shape="poly" title=" " alt="" coords="331,178,312,285,307,285,326,177"/>
+<area shape="poly" title=" " alt="" coords="356,175,444,217,442,222,354,180"/>
+<area shape="poly" title=" " alt="" coords="731,106,689,184,662,226,638,253,615,264,583,274,505,290,349,309,349,304,504,285,582,269,613,259,634,249,658,223,685,181,727,103"/>
+<area shape="rect" title=" " alt="" coords="721,152,791,177"/>
+<area shape="poly" title=" " alt="" coords="741,104,751,138,746,140,736,105"/>
+<area shape="poly" title=" " alt="" coords="857,106,837,141,806,179,771,208,741,226,666,253,580,277,492,294,349,310,348,305,491,288,578,272,665,248,739,221,768,203,802,175,833,138,852,103"/>
+<area shape="rect" title=" " alt="" coords="867,152,954,177"/>
+<area shape="poly" title=" " alt="" coords="871,103,897,139,892,142,866,106"/>
+</map>
+</div>
+</div>
+<p><a href="Server_8cpp_source.html">См. исходные тексты.</a></p>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

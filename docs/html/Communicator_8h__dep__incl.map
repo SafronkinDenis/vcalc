@@ -1,0 +1,7 @@
+<map id="Communicator.h" name="Communicator.h">
+<area shape="rect" id="Node000001" title="Обмен данными по сокету" alt="" coords="83,5,213,31"/>
+<area shape="rect" id="Node000002" href="$Communicator_8cpp.html" title=" " alt="" coords="5,79,149,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,43,91,80,87,77,125,39"/>
+<area shape="rect" id="Node000003" href="$Server_8cpp.html" title=" " alt="" coords="173,79,264,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="171,39,209,77,205,80,167,43"/>
+</map>

@@ -1,0 +1,25 @@
+<map id="Authenticator.cpp" name="Authenticator.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="326,5,462,31"/>
+<area shape="rect" id="Node000002" href="$Authenticator_8h.html" title="Аутентификация клиентов" alt="" coords="73,79,195,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="353,33,190,78,189,72,352,28"/>
+<area shape="rect" id="Node000006" href="$Errors_8h.html" title="Исключения проекта" alt="" coords="219,79,291,104"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="373,33,291,75,289,70,371,28"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="316,79,381,104"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="389,32,366,69,361,66,384,30"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="406,79,473,104"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="404,30,427,66,422,69,399,32"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="497,79,558,104"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="417,28,495,70,492,74,414,33"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="583,79,645,104"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="430,28,570,73,569,78,429,33"/>
+<area shape="rect" id="Node000003" href="$UserDatabase_8h.html" title="База клиентов (логин:пароль)" alt="" coords="5,152,132,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="125,106,90,144,87,140,121,103"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="141,225,199,251"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="140,104,166,211,161,213,134,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="43,225,94,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="71,178,71,212,66,212,66,178"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="86,175,144,215,141,219,83,180"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="251,106,186,215,182,212,246,103"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="259,152,345,177"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="265,103,289,139,285,142,261,106"/>
+</map>

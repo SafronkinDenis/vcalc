@@ -1,0 +1,149 @@
+\doxysection{Класс Program\+Error}
+\hypertarget{classProgramError}{}\label{classProgramError}\index{ProgramError@{ProgramError}}
+
+
+Базовое исключение проекта  
+
+
+
+
+{\ttfamily \#include $<$Errors.\+h$>$}
+
+
+
+Граф наследования\+:Program\+Error\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classProgramError__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Граф связей класса Program\+Error\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=166pt]{classProgramError__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classProgramError_af716e12dc0f876d8ecbec3cac174f577}{Program\+Error}} (std\+::string message, bool critical=false)
+\begin{DoxyCompactList}\small\item\em Конструктор \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classProgramError_af358c6633bff8c7cb4c7cc2782873059}{what}} () const noexcept override
+\begin{DoxyCompactList}\small\item\em Текст ошибки \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classProgramError_a73f90b6e568c5bd2c33b5b9cceca55fa}{is\+Critical}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Проверка критичности \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classProgramError_a83c989eceaa47970e9be05e77d441e97}{message\+\_\+}}
+\begin{DoxyCompactList}\small\item\em Текст ошибки \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classProgramError_ad7d0ca1a2f45709c733fa4b16d586bbd}{critical\+\_\+}}
+\begin{DoxyCompactList}\small\item\em Критичность \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Базовое исключение проекта 
+
+См. определение в файле \mbox{\hyperlink{Errors_8h_source}{Errors.\+h}} строка \mbox{\hyperlink{Errors_8h_source_l00015}{15}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classProgramError_af716e12dc0f876d8ecbec3cac174f577}\label{classProgramError_af716e12dc0f876d8ecbec3cac174f577} 
+\index{ProgramError@{ProgramError}!ProgramError@{ProgramError}}
+\index{ProgramError@{ProgramError}!ProgramError@{ProgramError}}
+\doxysubsubsection{\texorpdfstring{ProgramError()}{ProgramError()}}
+{\footnotesize\ttfamily Program\+Error\+::\+Program\+Error (\begin{DoxyParamCaption}\item[{std\+::string}]{message,  }\item[{bool}]{critical = {\ttfamily false} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Конструктор 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em message} & Текст ошибки \\
+\hline
+{\em critical} & Критичность ошибки \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{Errors_8h_source}{Errors.\+h}} строка \mbox{\hyperlink{Errors_8h_source_l00022}{22}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{classProgramError_a73f90b6e568c5bd2c33b5b9cceca55fa}\label{classProgramError_a73f90b6e568c5bd2c33b5b9cceca55fa} 
+\index{ProgramError@{ProgramError}!isCritical@{isCritical}}
+\index{isCritical@{isCritical}!ProgramError@{ProgramError}}
+\doxysubsubsection{\texorpdfstring{isCritical()}{isCritical()}}
+{\footnotesize\ttfamily bool Program\+Error\+::is\+Critical (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Проверка критичности 
+
+\begin{DoxyReturn}{Возвращает}
+true, если ошибка критическая 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{Errors_8h_source}{Errors.\+h}} строка \mbox{\hyperlink{Errors_8h_source_l00033}{33}}
+
+\Hypertarget{classProgramError_af358c6633bff8c7cb4c7cc2782873059}\label{classProgramError_af358c6633bff8c7cb4c7cc2782873059} 
+\index{ProgramError@{ProgramError}!what@{what}}
+\index{what@{what}!ProgramError@{ProgramError}}
+\doxysubsubsection{\texorpdfstring{what()}{what()}}
+{\footnotesize\ttfamily const char \texorpdfstring{$\ast$}{*} Program\+Error\+::what (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [noexcept]}}
+
+
+
+Текст ошибки 
+
+\begin{DoxyReturn}{Возвращает}
+Строка с описанием 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{Errors_8h_source}{Errors.\+h}} строка \mbox{\hyperlink{Errors_8h_source_l00028}{28}}
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{classProgramError_ad7d0ca1a2f45709c733fa4b16d586bbd}\label{classProgramError_ad7d0ca1a2f45709c733fa4b16d586bbd} 
+\index{ProgramError@{ProgramError}!critical\_@{critical\_}}
+\index{critical\_@{critical\_}!ProgramError@{ProgramError}}
+\doxysubsubsection{\texorpdfstring{critical\_}{critical\_}}
+{\footnotesize\ttfamily bool Program\+Error\+::critical\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Критичность 
+
+
+
+См. определение в файле \mbox{\hyperlink{Errors_8h_source}{Errors.\+h}} строка \mbox{\hyperlink{Errors_8h_source_l00036}{36}}
+
+\Hypertarget{classProgramError_a83c989eceaa47970e9be05e77d441e97}\label{classProgramError_a83c989eceaa47970e9be05e77d441e97} 
+\index{ProgramError@{ProgramError}!message\_@{message\_}}
+\index{message\_@{message\_}!ProgramError@{ProgramError}}
+\doxysubsubsection{\texorpdfstring{message\_}{message\_}}
+{\footnotesize\ttfamily std\+::string Program\+Error\+::message\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Текст ошибки 
+
+
+
+См. определение в файле \mbox{\hyperlink{Errors_8h_source}{Errors.\+h}} строка \mbox{\hyperlink{Errors_8h_source_l00035}{35}}
+
+
+
+Объявления и описания членов класса находятся в файле\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{Errors_8h}{Errors.\+h}}\end{DoxyCompactItemize}

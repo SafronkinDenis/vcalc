@@ -1,0 +1,20 @@
+\doxysection{Logger.\+h}
+\hypertarget{Logger_8h_source}{}\label{Logger_8h_source}\mbox{\hyperlink{Logger_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00008}00008\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00014}\mbox{\hyperlink{classLogger}{00014}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classLogger}{Logger}}\ \{}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00015}00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00020}00020\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classLogger}{Logger}}(std::string\ filename);}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00027}00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLogger_a97c1374c260c397ea60c90308bb4781e}{logError}}(\textcolor{keyword}{const}\ std::string\&\ message,\ \textcolor{keywordtype}{bool}\ critical\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00033}00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLogger_af5bd3aa615eb67a5a49c02d8040812db}{log}}(\textcolor{keyword}{const}\ std::string\&\ message);}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00034}00034\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00040}00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLogger_a9e0695be041a7909d814067f91e7ac11}{write}}(\textcolor{keyword}{const}\ std::string\&\ level,\ \textcolor{keyword}{const}\ std::string\&\ message);}
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00041}\mbox{\hyperlink{classLogger_a3b85da1a86af3263faeab61e8adc224a}{00041}}\ \ \ \ \ std::string\ \mbox{\hyperlink{classLogger_a3b85da1a86af3263faeab61e8adc224a}{filename\_}};\ }
+\DoxyCodeLine{\Hypertarget{Logger_8h_source_l00042}00042\ \};}
+
+\end{DoxyCode}

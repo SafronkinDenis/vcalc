@@ -1,0 +1,27 @@
+\doxysection{Communicator.\+h}
+\hypertarget{Communicator_8h_source}{}\label{Communicator_8h_source}\mbox{\hyperlink{Communicator_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00008}00008\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00015}\mbox{\hyperlink{classCommunicator}{00015}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classCommunicator}{Communicator}}\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00016}00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00021}00021\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classCommunicator}{Communicator}}(\textcolor{keywordtype}{int}\ socket);}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00023}00023\ \ \ \ \ \mbox{\hyperlink{classCommunicator_a4ced5362bf7438924f8d7f1b0c5ec391}{\string~Communicator}}();}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00024}\mbox{\hyperlink{classCommunicator_a585580a6c3cc56967ad48afd6e17c4d0}{00024}}\ \ \ \ \ \mbox{\hyperlink{classCommunicator_a585580a6c3cc56967ad48afd6e17c4d0}{Communicator}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classCommunicator}{Communicator}}\&)\ =\ \textcolor{keyword}{delete};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00025}\mbox{\hyperlink{classCommunicator_a341b29af403df9095ba3fa3333270e12}{00025}}\ \ \ \ \ \mbox{\hyperlink{classCommunicator}{Communicator}}\&\ \mbox{\hyperlink{classCommunicator_a341b29af403df9095ba3fa3333270e12}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classCommunicator}{Communicator}}\&)\ =\ \textcolor{keyword}{delete};\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00034}00034\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classCommunicator_abfc538fc878a58114349b0ae3a308b6d}{receiveSome}}(\textcolor{keywordtype}{void}*\ buf,\ \textcolor{keywordtype}{size\_t}\ maxLen);}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00042}00042\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCommunicator_a8ec7942b0decd7c7869fab66dcc58d68}{receive}}(\textcolor{keywordtype}{void}*\ buf,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00050}00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCommunicator_a225a6a1bd3fd4aee65181cf6abac3a59}{send}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ buf,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00055}\mbox{\hyperlink{classCommunicator_ad15167c8b78cf40240de04fbf2a6dc02}{00055}}\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCommunicator_ad15167c8b78cf40240de04fbf2a6dc02}{send}}(\textcolor{keyword}{const}\ std::string\&\ s)\ \{\ \mbox{\hyperlink{classCommunicator_ad15167c8b78cf40240de04fbf2a6dc02}{send}}(s.data(),\ s.size());\ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00057}00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071}{close}}();}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00058}00058\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00059}\mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{00059}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{socket\_}};\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8h_source_l00060}00060\ \};}
+
+\end{DoxyCode}

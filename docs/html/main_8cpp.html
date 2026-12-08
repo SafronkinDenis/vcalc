@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>vcalc: Файл main.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">vcalc<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Клиент-серверное приложение с подсистемой аутентификации</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл main.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Точка входа программы  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="Errors_8h_source.html">Errors.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Logger_8h_source.html">Logger.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Server_8h_source.html">Server.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="UserInterface_8h_source.html">UserInterface.h</a>&quot;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Граф включаемых заголовочных файлов для main.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="main_8cpp__incl.png" border="0" usemap="#amain_8cpp" alt=""/></div>
+<map name="amain_8cpp" id="amain_8cpp">
+<area shape="rect" title="Точка входа программы" alt="" coords="270,5,353,31"/>
+<area shape="rect" href="Errors_8h.html" title="Исключения проекта" alt="" coords="94,79,166,104"/>
+<area shape="poly" title=" " alt="" coords="283,33,173,76,171,71,281,28"/>
+<area shape="rect" href="Logger_8h.html" title="Журнал работы сервера" alt="" coords="167,152,245,177"/>
+<area shape="poly" title=" " alt="" coords="305,33,225,142,220,139,301,30"/>
+<area shape="rect" href="Server_8h.html" title="Главный модуль сервера" alt="" coords="349,79,423,104"/>
+<area shape="poly" title=" " alt="" coords="325,29,366,67,362,71,321,33"/>
+<area shape="rect" href="UserInterface_8h.html" title="Разбор параметров командной строки" alt="" coords="269,152,391,177"/>
+<area shape="poly" title=" " alt="" coords="316,31,329,138,324,139,310,31"/>
+<area shape="rect" title=" " alt="" coords="447,79,527,104"/>
+<area shape="poly" title=" " alt="" coords="341,28,447,71,445,76,339,33"/>
+<area shape="rect" title=" " alt="" coords="5,152,92,177"/>
+<area shape="poly" title=" " alt="" coords="119,106,74,145,70,141,115,102"/>
+<area shape="rect" title=" " alt="" coords="290,299,349,324"/>
+<area shape="poly" title=" " alt="" coords="134,104,141,138,158,176,187,212,221,243,288,289,285,294,218,247,183,215,153,179,136,140,129,105"/>
+<area shape="poly" title=" " alt="" coords="217,176,304,286,300,290,213,179"/>
+<area shape="poly" title=" " alt="" coords="358,107,249,149,247,144,356,102"/>
+<area shape="rect" href="Authenticator_8h.html" title="Аутентификация клиентов" alt="" coords="567,152,688,177"/>
+<area shape="poly" title=" " alt="" coords="424,101,576,146,575,151,423,106"/>
+<area shape="rect" href="UserDatabase_8h.html" title="База клиентов (логин:пароль)" alt="" coords="587,225,713,251"/>
+<area shape="poly" title=" " alt="" coords="424,99,436,101,496,107,576,113,652,124,682,135,703,150,709,168,705,186,693,203,678,218,674,214,689,200,700,184,704,168,699,154,679,140,651,129,575,118,496,113,435,107,423,104"/>
+<area shape="rect" href="DataProcessor_8h.html" title="Вычисление суммы квадратов" alt="" coords="416,152,543,177"/>
+<area shape="poly" title=" " alt="" coords="403,102,455,141,452,146,399,106"/>
+<area shape="poly" title=" " alt="" coords="379,106,350,143,345,140,375,103"/>
+<area shape="poly" title=" " alt="" coords="618,180,579,216,525,253,483,272,440,286,363,305,362,300,439,281,481,267,522,248,576,211,614,176"/>
+<area shape="poly" title=" " alt="" coords="634,177,645,211,640,213,629,178"/>
+<area shape="poly" title=" " alt="" coords="597,253,362,304,361,298,596,248"/>
+<area shape="rect" title=" " alt="" coords="625,299,675,324"/>
+<area shape="poly" title=" " alt="" coords="653,251,653,285,647,285,647,251"/>
+<area shape="rect" title=" " alt="" coords="357,225,423,251"/>
+<area shape="poly" title=" " alt="" coords="467,179,417,219,414,214,463,175"/>
+<area shape="rect" title=" " alt="" coords="448,225,511,251"/>
+<area shape="poly" title=" " alt="" coords="482,178,482,212,477,212,477,178"/>
+<area shape="poly" title=" " alt="" coords="332,178,324,285,319,285,326,178"/>
+<area shape="poly" title=" " alt="" coords="342,176,374,213,369,217,338,179"/>
+</map>
+</div>
+</div>
+<p><a href="main_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
+<tr class="memdesc:a0ddf1224851353fc92bfbff6f499fa97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Главная функция  <br /></td></tr>
+<tr class="separator:a0ddf1224851353fc92bfbff6f499fa97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Точка входа программы </p>
+<dl class="section author"><dt>Автор</dt><dd>Сафронкин Денис </dd></dl>
+<dl class="section version"><dt>Версия</dt><dd>1.0 </dd></dl>
+<dl class="section copyright"><dt>Авторство</dt><dd>ИБСТ ПГУ </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a></p>
+</div><h2 class="groupheader">Функции</h2>
+<a id="a0ddf1224851353fc92bfbff6f499fa97" name="a0ddf1224851353fc92bfbff6f499fa97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ddf1224851353fc92bfbff6f499fa97">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>argc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&#160;</td>
+          <td class="paramname"><em>argv</em>[]&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Главная функция </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">argc</td><td>Число аргументов </td></tr>
+    <tr><td class="paramname">argv</td><td>Массив аргументов </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>0 — успех, 1 — критическая ошибка, 2 — ошибка интерфейса </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00020">20</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

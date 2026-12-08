@@ -1,0 +1,166 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>vcalc: Исходный файл Authenticator.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">vcalc<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Клиент-серверное приложение с подсистемой аутентификации</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Authenticator.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Authenticator_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="Authenticator_8h.html">Authenticator.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;<a class="code" href="Errors_8h.html">Errors.h</a>&quot;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cctype&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;cstdio&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">inline</span> uint32_t rol(uint32_t v, <span class="keywordtype">int</span> n) { <span class="keywordflow">return</span> (v &lt;&lt; n) | (v &gt;&gt; (32 - n)); }</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keywordtype">bool</span> isHex(<span class="keyword">const</span> std::string&amp; s) {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> c : s) if (!std::isxdigit(c)) return false;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>}</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>std::string toUpper(std::string s) {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; c : s) c = static_cast&lt;char&gt;(std::toupper(static_cast&lt;unsigned char&gt;(c)));</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>}</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>}</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="}">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classAuthenticator.html#a9f92323aa7456cb0519c3d0f01bce91b">   21</a></span>std::string <a class="code hl_function" href="classAuthenticator.html#a9f92323aa7456cb0519c3d0f01bce91b">Authenticator::calculateSHA1</a>(<span class="keyword">const</span> std::string&amp; data) {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    uint32_t h[5] = {0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0};</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    std::vector&lt;uint8_t&gt; msg(data.begin(), data.end());</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">const</span> uint64_t bitLen = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(data.size()) * 8;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    msg.push_back(0x80);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">while</span> (msg.size() % 64 != 56) msg.push_back(0);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 7; i &gt;= 0; --i) msg.push_back(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(bitLen &gt;&gt; (i * 8)));</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> off = 0; off &lt; msg.size(); off += 64) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        uint32_t w[80];</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 16; ++i)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            w[i] = (uint32_t(msg[off + 4*i]) &lt;&lt; 24) | (uint32_t(msg[off + 4*i + 1]) &lt;&lt; 16) |</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>                   (uint32_t(msg[off + 4*i + 2]) &lt;&lt; 8) |  uint32_t(msg[off + 4*i + 3]);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 16; i &lt; 80; ++i)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            w[i] = rol(w[i-3] ^ w[i-8] ^ w[i-14] ^ w[i-16], 1);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        uint32_t a = h[0], b = h[1], c = h[2], d = h[3], e = h[4];</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 80; ++i) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            uint32_t f, k;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            <span class="keywordflow">if</span>      (i &lt; 20) { f = (b &amp; c) | (~b &amp; d);          k = 0x5A827999; }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> (i &lt; 40) { f = b ^ c ^ d;                   k = 0x6ED9EBA1; }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            <span class="keywordflow">else</span> <span class="keywordflow">if</span> (i &lt; 60) { f = (b &amp; c) | (b &amp; d) | (c &amp; d); k = 0x8F1BBCDC; }</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            <span class="keywordflow">else</span>             { f = b ^ c ^ d;                   k = 0xCA62C1D6; }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            uint32_t tmp = rol(a, 5) + f + e + k + w[i];</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            e = d; d = c; c = rol(b, 30); b = a; a = tmp;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">char</span> buf[41];</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 5; ++i) std::snprintf(buf + 8*i, 9, <span class="stringliteral">&quot;%08X&quot;</span>, h[i]);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">return</span> std::string(buf, 40);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}</div>
+</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classAuthenticator.html#a455b49466ebe66c595c1f9825595fdb0">   56</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classAuthenticator.html#a455b49466ebe66c595c1f9825595fdb0">Authenticator::authenticate</a>(<span class="keyword">const</span> std::string&amp; login, <span class="keyword">const</span> std::string&amp; salt16,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                                 <span class="keyword">const</span> std::string&amp; hashHex)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    std::string password;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="classAuthenticator.html#a0a4b1ceeda18304405a969266dfb1362">db_</a>.<a class="code hl_function" href="classUserDatabase.html#a9bf5fc6438bbb6e4451dc39c8abb28f5">findUser</a>(login, password))</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classAuthError.html">AuthError</a>(<span class="stringliteral">&quot;Пользователь не найден: &quot;</span> + login);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">if</span> (salt16.size() != 16 || !isHex(salt16) || hashHex.size() != 40 || !isHex(hashHex))</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classAuthError.html">AuthError</a>(<span class="stringliteral">&quot;Некорректный формат соли или хэша, пользователь: &quot;</span> + login);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classAuthenticator.html#a9f92323aa7456cb0519c3d0f01bce91b">calculateSHA1</a>(toUpper(salt16) + password) != toUpper(hashHex))</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classAuthError.html">AuthError</a>(<span class="stringliteral">&quot;Неверный пароль, пользователь: &quot;</span> + login);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>}</div>
+</div>
+<div class="ttc" id="aAuthenticator_8h_html"><div class="ttname"><a href="Authenticator_8h.html">Authenticator.h</a></div><div class="ttdoc">Аутентификация клиентов</div></div>
+<div class="ttc" id="aErrors_8h_html"><div class="ttname"><a href="Errors_8h.html">Errors.h</a></div><div class="ttdoc">Исключения проекта</div></div>
+<div class="ttc" id="aclassAuthError_html"><div class="ttname"><a href="classAuthError.html">AuthError</a></div><div class="ttdoc">Ошибка аутентификации</div><div class="ttdef"><b>Definition</b> <a href="Errors_8h_source.html#l00049">Errors.h:49</a></div></div>
+<div class="ttc" id="aclassAuthenticator_html_a0a4b1ceeda18304405a969266dfb1362"><div class="ttname"><a href="classAuthenticator.html#a0a4b1ceeda18304405a969266dfb1362">Authenticator::db_</a></div><div class="ttdeci">const UserDatabase &amp; db_</div><div class="ttdoc">База клиентов</div><div class="ttdef"><b>Definition</b> <a href="Authenticator_8h_source.html#l00041">Authenticator.h:41</a></div></div>
+<div class="ttc" id="aclassAuthenticator_html_a455b49466ebe66c595c1f9825595fdb0"><div class="ttname"><a href="classAuthenticator.html#a455b49466ebe66c595c1f9825595fdb0">Authenticator::authenticate</a></div><div class="ttdeci">bool authenticate(const std::string &amp;login, const std::string &amp;salt16, const std::string &amp;hashHex) const</div><div class="ttdoc">Проверяет логин, соль и хеш</div><div class="ttdef"><b>Definition</b> <a href="Authenticator_8cpp_source.html#l00056">Authenticator.cpp:56</a></div></div>
+<div class="ttc" id="aclassAuthenticator_html_a9f92323aa7456cb0519c3d0f01bce91b"><div class="ttname"><a href="classAuthenticator.html#a9f92323aa7456cb0519c3d0f01bce91b">Authenticator::calculateSHA1</a></div><div class="ttdeci">static std::string calculateSHA1(const std::string &amp;data)</div><div class="ttdoc">Считает хеш SHA-1.</div><div class="ttdef"><b>Definition</b> <a href="Authenticator_8cpp_source.html#l00021">Authenticator.cpp:21</a></div></div>
+<div class="ttc" id="aclassUserDatabase_html_a9bf5fc6438bbb6e4451dc39c8abb28f5"><div class="ttname"><a href="classUserDatabase.html#a9bf5fc6438bbb6e4451dc39c8abb28f5">UserDatabase::findUser</a></div><div class="ttdeci">bool findUser(const std::string &amp;login, std::string &amp;password) const</div><div class="ttdoc">Ищет пароль по логину</div><div class="ttdef"><b>Definition</b> <a href="UserDatabase_8cpp_source.html#l00023">UserDatabase.cpp:23</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Создано системой&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

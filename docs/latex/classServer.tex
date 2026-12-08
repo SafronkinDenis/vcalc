@@ -1,0 +1,281 @@
+\doxysection{Класс Server}
+\hypertarget{classServer}{}\label{classServer}\index{Server@{Server}}
+
+
+Сервер\+: аутентификация и вычисления  
+
+
+
+
+{\ttfamily \#include $<$Server.\+h$>$}
+
+
+
+Граф связей класса Server\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classServer__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classServer_ae06a98b48594a60611496cf237fb4a43}{Server}} (const \mbox{\hyperlink{structParams}{Params}} \&params, \mbox{\hyperlink{classLogger}{Logger}} \&log)
+\begin{DoxyCompactList}\small\item\em Конструктор \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6}{\texorpdfstring{$\sim$}{\string~}\+Server}} ()
+\begin{DoxyCompactList}\small\item\em Деструктор (закрывает сокет) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServer_a7eac07d2582fa01c2671362efa955b31}{start}} ()
+\begin{DoxyCompactList}\small\item\em Запускает сервер \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServer_a07c45a7e101a3926d8f9685c3c5d14e4}{stop}} ()
+\begin{DoxyCompactList}\small\item\em Останавливает сервер \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classServer_a65683dcb4f01d4ebfa6d8bd9c83d9b23}{accept\+Client}} ()
+\begin{DoxyCompactList}\small\item\em Принимает клиента \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServer_a97233d02a85ec0dba09be9c4e76113bd}{handle\+Client}} (int fd)
+\begin{DoxyCompactList}\small\item\em Обрабатывает клиента \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structParams}{Params}} \mbox{\hyperlink{classServer_a1227dd926437d5e1bc805bfb02520804}{params\+\_\+}}
+\begin{DoxyCompactList}\small\item\em Параметры запуска \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classLogger}{Logger}} \& \mbox{\hyperlink{classServer_aa4be32f86b9b0e559b3272deb583f2d4}{log\+\_\+}}
+\begin{DoxyCompactList}\small\item\em Журнал \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classUserDatabase}{User\+Database}} \mbox{\hyperlink{classServer_ac4c86058883c2f64ef440df3bba15ff6}{db\+\_\+}}
+\begin{DoxyCompactList}\small\item\em База клиентов \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classAuthenticator}{Authenticator}} \mbox{\hyperlink{classServer_add32dc7f29e9fab2d44836e246659eda}{auth\+\_\+}}
+\begin{DoxyCompactList}\small\item\em Аутентификация \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classDataProcessor}{Data\+Processor}} \mbox{\hyperlink{classServer_a1eaef4a91bd99b69c681fd7fcfa89f51}{processor\+\_\+}}
+\begin{DoxyCompactList}\small\item\em Вычислитель \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classServer_af4839b11028da01f3c6fe1c871bc8ea5}{listen\+Fd\+\_\+}} = -\/1
+\begin{DoxyCompactList}\small\item\em Слушающий сокет \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classServer_a47ffa90071b4fd66156ca624c628f3c1}{running\+\_\+}} = true
+\begin{DoxyCompactList}\small\item\em Сервер работает \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Сервер\+: аутентификация и вычисления 
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00018}{18}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classServer_ae06a98b48594a60611496cf237fb4a43}\label{classServer_ae06a98b48594a60611496cf237fb4a43} 
+\index{Server@{Server}!Server@{Server}}
+\index{Server@{Server}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{Server()}{Server()}}
+{\footnotesize\ttfamily Server\+::\+Server (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structParams}{Params}} \&}]{params,  }\item[{\mbox{\hyperlink{classLogger}{Logger}} \&}]{log }\end{DoxyParamCaption})}
+
+
+
+Конструктор 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em params} & Параметры запуска \\
+\hline
+{\em log} & Журнал \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{Server_8cpp_source}{Server.\+cpp}} строка \mbox{\hyperlink{Server_8cpp_source_l00025}{25}}
+
+\Hypertarget{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6}\label{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6} 
+\index{Server@{Server}!````~Server@{\texorpdfstring{$\sim$}{\string~}Server}}
+\index{````~Server@{\texorpdfstring{$\sim$}{\string~}Server}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Server()}{\string~Server()}}
+{\footnotesize\ttfamily Server\+::\texorpdfstring{$\sim$}{\string~}\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Деструктор (закрывает сокет) 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8cpp_source}{Server.\+cpp}} строка \mbox{\hyperlink{Server_8cpp_source_l00028}{28}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{classServer_a65683dcb4f01d4ebfa6d8bd9c83d9b23}\label{classServer_a65683dcb4f01d4ebfa6d8bd9c83d9b23} 
+\index{Server@{Server}!acceptClient@{acceptClient}}
+\index{acceptClient@{acceptClient}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{acceptClient()}{acceptClient()}}
+{\footnotesize\ttfamily int Server\+::accept\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Принимает клиента 
+
+\begin{DoxyReturn}{Возвращает}
+Дескриптор сокета или -\/1 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{Server_8cpp_source}{Server.\+cpp}} строка \mbox{\hyperlink{Server_8cpp_source_l00061}{61}}
+
+\Hypertarget{classServer_a97233d02a85ec0dba09be9c4e76113bd}\label{classServer_a97233d02a85ec0dba09be9c4e76113bd} 
+\index{Server@{Server}!handleClient@{handleClient}}
+\index{handleClient@{handleClient}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{handleClient()}{handleClient()}}
+{\footnotesize\ttfamily void Server\+::handle\+Client (\begin{DoxyParamCaption}\item[{int}]{fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Обрабатывает клиента 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em fd} & Дескриптор сокета клиента \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{Server_8cpp_source}{Server.\+cpp}} строка \mbox{\hyperlink{Server_8cpp_source_l00076}{76}}
+
+\Hypertarget{classServer_a7eac07d2582fa01c2671362efa955b31}\label{classServer_a7eac07d2582fa01c2671362efa955b31} 
+\index{Server@{Server}!start@{start}}
+\index{start@{start}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily void Server\+::start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Запускает сервер 
+
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classNetworkError}{Network\+Error}} & При ошибке сети \\
+\hline
+{\em \doxylink{classIOError}{IOError}} & При ошибке загрузки базы \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{Server_8cpp_source}{Server.\+cpp}} строка \mbox{\hyperlink{Server_8cpp_source_l00032}{32}}
+
+\Hypertarget{classServer_a07c45a7e101a3926d8f9685c3c5d14e4}\label{classServer_a07c45a7e101a3926d8f9685c3c5d14e4} 
+\index{Server@{Server}!stop@{stop}}
+\index{stop@{stop}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{stop()}{stop()}}
+{\footnotesize\ttfamily void Server\+::stop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Останавливает сервер 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00036}{36}}
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{classServer_add32dc7f29e9fab2d44836e246659eda}\label{classServer_add32dc7f29e9fab2d44836e246659eda} 
+\index{Server@{Server}!auth\_@{auth\_}}
+\index{auth\_@{auth\_}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{auth\_}{auth\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAuthenticator}{Authenticator}} Server\+::auth\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Аутентификация 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00052}{52}}
+
+\Hypertarget{classServer_ac4c86058883c2f64ef440df3bba15ff6}\label{classServer_ac4c86058883c2f64ef440df3bba15ff6} 
+\index{Server@{Server}!db\_@{db\_}}
+\index{db\_@{db\_}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{db\_}{db\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUserDatabase}{User\+Database}} Server\+::db\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+База клиентов 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00051}{51}}
+
+\Hypertarget{classServer_af4839b11028da01f3c6fe1c871bc8ea5}\label{classServer_af4839b11028da01f3c6fe1c871bc8ea5} 
+\index{Server@{Server}!listenFd\_@{listenFd\_}}
+\index{listenFd\_@{listenFd\_}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{listenFd\_}{listenFd\_}}
+{\footnotesize\ttfamily int Server\+::listen\+Fd\+\_\+ = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Слушающий сокет 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00054}{54}}
+
+\Hypertarget{classServer_aa4be32f86b9b0e559b3272deb583f2d4}\label{classServer_aa4be32f86b9b0e559b3272deb583f2d4} 
+\index{Server@{Server}!log\_@{log\_}}
+\index{log\_@{log\_}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{log\_}{log\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classLogger}{Logger}}\& Server\+::log\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Журнал 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00050}{50}}
+
+\Hypertarget{classServer_a1227dd926437d5e1bc805bfb02520804}\label{classServer_a1227dd926437d5e1bc805bfb02520804} 
+\index{Server@{Server}!params\_@{params\_}}
+\index{params\_@{params\_}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{params\_}{params\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structParams}{Params}} Server\+::params\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Параметры запуска 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00049}{49}}
+
+\Hypertarget{classServer_a1eaef4a91bd99b69c681fd7fcfa89f51}\label{classServer_a1eaef4a91bd99b69c681fd7fcfa89f51} 
+\index{Server@{Server}!processor\_@{processor\_}}
+\index{processor\_@{processor\_}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{processor\_}{processor\_}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classDataProcessor}{Data\+Processor}} Server\+::processor\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Вычислитель 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00053}{53}}
+
+\Hypertarget{classServer_a47ffa90071b4fd66156ca624c628f3c1}\label{classServer_a47ffa90071b4fd66156ca624c628f3c1} 
+\index{Server@{Server}!running\_@{running\_}}
+\index{running\_@{running\_}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{running\_}{running\_}}
+{\footnotesize\ttfamily bool Server\+::running\+\_\+ = true\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Сервер работает 
+
+
+
+См. определение в файле \mbox{\hyperlink{Server_8h_source}{Server.\+h}} строка \mbox{\hyperlink{Server_8h_source_l00055}{55}}
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{Server_8h}{Server.\+h}}\item 
+\mbox{\hyperlink{Server_8cpp}{Server.\+cpp}}\end{DoxyCompactItemize}

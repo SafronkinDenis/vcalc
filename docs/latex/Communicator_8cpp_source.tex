@@ -1,0 +1,48 @@
+\doxysection{Communicator.\+cpp}
+\hypertarget{Communicator_8cpp_source}{}\label{Communicator_8cpp_source}\mbox{\hyperlink{Communicator_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Communicator_8h}{Communicator.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Errors_8h}{Errors.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <cerrno>}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <sys/socket.h>}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00008}\mbox{\hyperlink{classCommunicator_af20aed6cbf28a25bebcb6f28f9dad07e}{00008}}\ \mbox{\hyperlink{classCommunicator_af20aed6cbf28a25bebcb6f28f9dad07e}{Communicator::Communicator}}(\textcolor{keywordtype}{int}\ socket)\ :\ socket\_(socket)\ \{\}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00009}\mbox{\hyperlink{classCommunicator_a4ced5362bf7438924f8d7f1b0c5ec391}{00009}}\ \mbox{\hyperlink{classCommunicator_a4ced5362bf7438924f8d7f1b0c5ec391}{Communicator::\string~Communicator}}()\ \{\ \mbox{\hyperlink{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071}{close}}();\ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00011}\mbox{\hyperlink{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071}{00011}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071}{Communicator::close}}()\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00012}00012\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{socket\_}}\ >=\ 0)\ \{\ \mbox{\hyperlink{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071}{::close}}(\mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{socket\_}});\ \mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{socket\_}}\ =\ -\/1;\ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00013}00013\ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00015}\mbox{\hyperlink{classCommunicator_abfc538fc878a58114349b0ae3a308b6d}{00015}}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classCommunicator_abfc538fc878a58114349b0ae3a308b6d}{Communicator::receiveSome}}(\textcolor{keywordtype}{void}*\ buf,\ \textcolor{keywordtype}{size\_t}\ maxLen)\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00016}00016\ \ \ \ \ \textcolor{keywordflow}{for}\ (;;)\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ ssize\_t\ r\ =\ ::recv(\mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{socket\_}},\ buf,\ maxLen,\ 0);}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00018}00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (r\ >\ 0)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(r);}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (r\ ==\ 0)\ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classNetworkError}{NetworkError}}(\textcolor{stringliteral}{"{}Клиент\ закрыл\ соединение"{}});}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (errno\ ==\ EINTR)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00021}00021\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classNetworkError}{NetworkError}}(std::string(\textcolor{stringliteral}{"{}Ошибка\ recv:\ "{}})\ +\ std::strerror(errno));}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00022}00022\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00023}00023\ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00025}\mbox{\hyperlink{classCommunicator_a8ec7942b0decd7c7869fab66dcc58d68}{00025}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCommunicator_a8ec7942b0decd7c7869fab66dcc58d68}{Communicator::receive}}(\textcolor{keywordtype}{void}*\ buf,\ \textcolor{keywordtype}{size\_t}\ len)\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00026}00026\ \ \ \ \ \textcolor{keyword}{auto}*\ p\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(buf);}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00027}00027\ \ \ \ \ \textcolor{keywordflow}{while}\ (len\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ n\ =\ \mbox{\hyperlink{classCommunicator_abfc538fc878a58114349b0ae3a308b6d}{receiveSome}}(p,\ len);}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ p\ +=\ n;\ len\ -\/=\ n;}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00030}00030\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00031}00031\ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00033}\mbox{\hyperlink{classCommunicator_a225a6a1bd3fd4aee65181cf6abac3a59}{00033}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCommunicator_a225a6a1bd3fd4aee65181cf6abac3a59}{Communicator::send}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}*\ buf,\ \textcolor{keywordtype}{size\_t}\ len)\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00034}00034\ \ \ \ \ \textcolor{keyword}{auto}*\ p\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(buf);}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00035}00035\ \ \ \ \ \textcolor{keywordflow}{while}\ (len\ >\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ ssize\_t\ r\ =\ \mbox{\hyperlink{classCommunicator_a225a6a1bd3fd4aee65181cf6abac3a59}{::send}}(\mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{socket\_}},\ p,\ len,\ MSG\_NOSIGNAL);}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (r\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (errno\ ==\ EINTR)\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classNetworkError}{NetworkError}}(std::string(\textcolor{stringliteral}{"{}Ошибка\ send:\ "{}})\ +\ std::strerror(errno));}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ p\ +=\ r;\ len\ -\/=\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{size\_t}\textcolor{keyword}{>}(r);}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00042}00042\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{Communicator_8cpp_source_l00043}00043\ \}}
+
+\end{DoxyCode}

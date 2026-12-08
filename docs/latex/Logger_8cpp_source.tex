@@ -1,0 +1,36 @@
+\doxysection{Logger.\+cpp}
+\hypertarget{Logger_8cpp_source}{}\label{Logger_8cpp_source}\mbox{\hyperlink{Logger_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Logger_8h}{Logger.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <filesystem>}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00007}\mbox{\hyperlink{classLogger_a785b9fbb3c9ad8d6fe0c11aa156d68fb}{00007}}\ \mbox{\hyperlink{classLogger_a785b9fbb3c9ad8d6fe0c11aa156d68fb}{Logger::Logger}}(std::string\ filename)\ :\ filename\_(std::move(filename))\ \{}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00008}00008\ \ \ \ \ std::error\_code\ ec;}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00009}00009\ \ \ \ \ \textcolor{keyword}{auto}\ parent\ =\ std::filesystem::path(\mbox{\hyperlink{classLogger_a3b85da1a86af3263faeab61e8adc224a}{filename\_}}).parent\_path();}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00010}00010\ \ \ \ \ \textcolor{keywordflow}{if}\ (!parent.empty())}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00011}00011\ \ \ \ \ \ \ \ \ std::filesystem::create\_directories(parent,\ ec);}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00012}00012\ \}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00014}\mbox{\hyperlink{classLogger_a9e0695be041a7909d814067f91e7ac11}{00014}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLogger_a9e0695be041a7909d814067f91e7ac11}{Logger::write}}(\textcolor{keyword}{const}\ std::string\&\ level,\ \textcolor{keyword}{const}\ std::string\&\ message)\ \{}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00015}00015\ \ \ \ \ \textcolor{keywordtype}{char}\ ts[32];}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00016}00016\ \ \ \ \ std::time\_t\ t\ =\ std::time(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00017}00017\ \ \ \ \ std::tm\ tmv\{\};}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00018}00018\ \ \ \ \ localtime\_r(\&t,\ \&tmv);}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00019}00019\ \ \ \ \ std::strftime(ts,\ \textcolor{keyword}{sizeof}\ ts,\ \textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}},\ \&tmv);}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00020}00020\ \ \ \ \ std::string\ line\ =\ std::string(ts)\ +\ \textcolor{stringliteral}{"{}\ |\ "{}}\ +\ level\ +\ \textcolor{stringliteral}{"{}\ |\ "{}}\ +\ message;}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00022}00022\ \ \ \ \ std::ofstream\ f(\mbox{\hyperlink{classLogger_a3b85da1a86af3263faeab61e8adc224a}{filename\_}},\ std::ios::app);}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordflow}{if}\ (f)\ f\ <<\ line\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00024}00024\ \ \ \ \ \textcolor{keywordflow}{else}\ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}[журнал\ недоступен]\ "{}}\ <<\ line\ <<\ std::endl;}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00025}00025\ \}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00027}\mbox{\hyperlink{classLogger_a97c1374c260c397ea60c90308bb4781e}{00027}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLogger_a97c1374c260c397ea60c90308bb4781e}{Logger::logError}}(\textcolor{keyword}{const}\ std::string\&\ message,\ \textcolor{keywordtype}{bool}\ critical)\ \{}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00028}00028\ \ \ \ \ \mbox{\hyperlink{classLogger_a9e0695be041a7909d814067f91e7ac11}{write}}(critical\ ?\ \textcolor{stringliteral}{"{}CRITICAL"{}}\ :\ \textcolor{stringliteral}{"{}ERROR"{}},\ message);}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00029}00029\ \}}
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{Logger_8cpp_source_l00031}\mbox{\hyperlink{classLogger_af5bd3aa615eb67a5a49c02d8040812db}{00031}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLogger_af5bd3aa615eb67a5a49c02d8040812db}{Logger::log}}(\textcolor{keyword}{const}\ std::string\&\ message)\ \{\ \mbox{\hyperlink{classLogger_a9e0695be041a7909d814067f91e7ac11}{write}}(\textcolor{stringliteral}{"{}INFO"{}},\ message);\ \}}
+
+\end{DoxyCode}

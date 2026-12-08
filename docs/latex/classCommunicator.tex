@@ -1,0 +1,240 @@
+\doxysection{Класс Communicator}
+\hypertarget{classCommunicator}{}\label{classCommunicator}\index{Communicator@{Communicator}}
+
+
+Приём и передача данных через сокет  
+
+
+
+
+{\ttfamily \#include $<$Communicator.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classCommunicator_af20aed6cbf28a25bebcb6f28f9dad07e}{Communicator}} (int socket)
+\begin{DoxyCompactList}\small\item\em Конструктор \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classCommunicator_a4ced5362bf7438924f8d7f1b0c5ec391}{\texorpdfstring{$\sim$}{\string~}\+Communicator}} ()
+\begin{DoxyCompactList}\small\item\em Деструктор (закрывает сокет) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classCommunicator_a585580a6c3cc56967ad48afd6e17c4d0}{Communicator}} (const \mbox{\hyperlink{classCommunicator}{Communicator}} \&)=delete
+\begin{DoxyCompactList}\small\item\em Копирование запрещено \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classCommunicator}{Communicator}} \& \mbox{\hyperlink{classCommunicator_a341b29af403df9095ba3fa3333270e12}{operator=}} (const \mbox{\hyperlink{classCommunicator}{Communicator}} \&)=delete
+\begin{DoxyCompactList}\small\item\em Присваивание запрещено \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classCommunicator_abfc538fc878a58114349b0ae3a308b6d}{receive\+Some}} (void \texorpdfstring{$\ast$}{*}buf, size\+\_\+t max\+Len)
+\begin{DoxyCompactList}\small\item\em Принимает часть данных \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCommunicator_a8ec7942b0decd7c7869fab66dcc58d68}{receive}} (void \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Принимает ровно len байт \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCommunicator_a225a6a1bd3fd4aee65181cf6abac3a59}{send}} (const void \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Отправляет данные \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCommunicator_ad15167c8b78cf40240de04fbf2a6dc02}{send}} (const std\+::string \&s)
+\begin{DoxyCompactList}\small\item\em Отправляет строку \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071}{close}} ()
+\begin{DoxyCompactList}\small\item\em Закрывает соединение \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}{socket\+\_\+}}
+\begin{DoxyCompactList}\small\item\em Дескриптор сокета \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Приём и передача данных через сокет 
+
+См. определение в файле \mbox{\hyperlink{Communicator_8h_source}{Communicator.\+h}} строка \mbox{\hyperlink{Communicator_8h_source_l00015}{15}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classCommunicator_af20aed6cbf28a25bebcb6f28f9dad07e}\label{classCommunicator_af20aed6cbf28a25bebcb6f28f9dad07e} 
+\index{Communicator@{Communicator}!Communicator@{Communicator}}
+\index{Communicator@{Communicator}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{Communicator()}{Communicator()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Communicator\+::\+Communicator (\begin{DoxyParamCaption}\item[{int}]{socket }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Конструктор 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em socket} & Дескриптор сокета \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8cpp_source}{Communicator.\+cpp}} строка \mbox{\hyperlink{Communicator_8cpp_source_l00008}{8}}
+
+\Hypertarget{classCommunicator_a4ced5362bf7438924f8d7f1b0c5ec391}\label{classCommunicator_a4ced5362bf7438924f8d7f1b0c5ec391} 
+\index{Communicator@{Communicator}!````~Communicator@{\texorpdfstring{$\sim$}{\string~}Communicator}}
+\index{````~Communicator@{\texorpdfstring{$\sim$}{\string~}Communicator}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Communicator()}{\string~Communicator()}}
+{\footnotesize\ttfamily Communicator\+::\texorpdfstring{$\sim$}{\string~}\+Communicator (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Деструктор (закрывает сокет) 
+
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8cpp_source}{Communicator.\+cpp}} строка \mbox{\hyperlink{Communicator_8cpp_source_l00009}{9}}
+
+\Hypertarget{classCommunicator_a585580a6c3cc56967ad48afd6e17c4d0}\label{classCommunicator_a585580a6c3cc56967ad48afd6e17c4d0} 
+\index{Communicator@{Communicator}!Communicator@{Communicator}}
+\index{Communicator@{Communicator}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{Communicator()}{Communicator()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Communicator\+::\+Communicator (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classCommunicator}{Communicator}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Копирование запрещено 
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071}\label{classCommunicator_a0e202fdfbc9ad191260b4da285d2f071} 
+\index{Communicator@{Communicator}!close@{close}}
+\index{close@{close}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily void Communicator\+::close (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Закрывает соединение 
+
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8cpp_source}{Communicator.\+cpp}} строка \mbox{\hyperlink{Communicator_8cpp_source_l00011}{11}}
+
+\Hypertarget{classCommunicator_a341b29af403df9095ba3fa3333270e12}\label{classCommunicator_a341b29af403df9095ba3fa3333270e12} 
+\index{Communicator@{Communicator}!operator=@{operator=}}
+\index{operator=@{operator=}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classCommunicator}{Communicator}} \& Communicator\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classCommunicator}{Communicator}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Присваивание запрещено 
+
+\Hypertarget{classCommunicator_a8ec7942b0decd7c7869fab66dcc58d68}\label{classCommunicator_a8ec7942b0decd7c7869fab66dcc58d68} 
+\index{Communicator@{Communicator}!receive@{receive}}
+\index{receive@{receive}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{receive()}{receive()}}
+{\footnotesize\ttfamily void Communicator\+::receive (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{buf,  }\item[{size\+\_\+t}]{len }\end{DoxyParamCaption})}
+
+
+
+Принимает ровно len байт 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em buf} & Буфер \\
+\hline
+{\em len} & Сколько байт нужно \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classNetworkError}{Network\+Error}} & При ошибке \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8cpp_source}{Communicator.\+cpp}} строка \mbox{\hyperlink{Communicator_8cpp_source_l00025}{25}}
+
+\Hypertarget{classCommunicator_abfc538fc878a58114349b0ae3a308b6d}\label{classCommunicator_abfc538fc878a58114349b0ae3a308b6d} 
+\index{Communicator@{Communicator}!receiveSome@{receiveSome}}
+\index{receiveSome@{receiveSome}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{receiveSome()}{receiveSome()}}
+{\footnotesize\ttfamily size\+\_\+t Communicator\+::receive\+Some (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{buf,  }\item[{size\+\_\+t}]{max\+Len }\end{DoxyParamCaption})}
+
+
+
+Принимает часть данных 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em buf} & Буфер \\
+\hline
+{\em max\+Len} & Размер буфера \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Сколько байт принято 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classNetworkError}{Network\+Error}} & При ошибке \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8cpp_source}{Communicator.\+cpp}} строка \mbox{\hyperlink{Communicator_8cpp_source_l00015}{15}}
+
+\Hypertarget{classCommunicator_ad15167c8b78cf40240de04fbf2a6dc02}\label{classCommunicator_ad15167c8b78cf40240de04fbf2a6dc02} 
+\index{Communicator@{Communicator}!send@{send}}
+\index{send@{send}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{send()}{send()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Communicator\+::send (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Отправляет строку 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em s} & Строка \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8h_source}{Communicator.\+h}} строка \mbox{\hyperlink{Communicator_8h_source_l00055}{55}}
+
+\Hypertarget{classCommunicator_a225a6a1bd3fd4aee65181cf6abac3a59}\label{classCommunicator_a225a6a1bd3fd4aee65181cf6abac3a59} 
+\index{Communicator@{Communicator}!send@{send}}
+\index{send@{send}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{send()}{send()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Communicator\+::send (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{buf,  }\item[{size\+\_\+t}]{len }\end{DoxyParamCaption})}
+
+
+
+Отправляет данные 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em buf} & Данные \\
+\hline
+{\em len} & Размер данных \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classNetworkError}{Network\+Error}} & При ошибке \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8cpp_source}{Communicator.\+cpp}} строка \mbox{\hyperlink{Communicator_8cpp_source_l00033}{33}}
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad}\label{classCommunicator_ad7159d8f08a5a568fe54ce3a952a1cad} 
+\index{Communicator@{Communicator}!socket\_@{socket\_}}
+\index{socket\_@{socket\_}!Communicator@{Communicator}}
+\doxysubsubsection{\texorpdfstring{socket\_}{socket\_}}
+{\footnotesize\ttfamily int Communicator\+::socket\+\_\+\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Дескриптор сокета 
+
+
+
+См. определение в файле \mbox{\hyperlink{Communicator_8h_source}{Communicator.\+h}} строка \mbox{\hyperlink{Communicator_8h_source_l00059}{59}}
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{Communicator_8h}{Communicator.\+h}}\item 
+\mbox{\hyperlink{Communicator_8cpp}{Communicator.\+cpp}}\end{DoxyCompactItemize}

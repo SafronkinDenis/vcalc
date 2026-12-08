@@ -1,0 +1,73 @@
+\doxysection{Authenticator.\+cpp}
+\hypertarget{Authenticator_8cpp_source}{}\label{Authenticator_8cpp_source}\mbox{\hyperlink{Authenticator_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Authenticator_8h}{Authenticator.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Errors_8h}{Errors.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <cctype>}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <cstdio>}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00008}00008\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00009}00009\ \textcolor{keyword}{inline}\ uint32\_t\ rol(uint32\_t\ v,\ \textcolor{keywordtype}{int}\ n)\ \{\ \textcolor{keywordflow}{return}\ (v\ <<\ n)\ |\ (v\ >>\ (32\ -\/\ n));\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00011}00011\ \textcolor{keywordtype}{bool}\ isHex(\textcolor{keyword}{const}\ std::string\&\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00012}00012\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{char}\ c\ :\ s)\ if\ (!std::isxdigit(c))\ return\ false;}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00013}00013\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00014}00014\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00015}00015\ std::string\ toUpper(std::string\ s)\ \{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00016}00016\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\&\ c\ :\ s)\ c\ =\ static\_cast<char>(std::toupper(static\_cast<unsigned\ char>(c)));}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00017}00017\ \ \ \ \ \textcolor{keywordflow}{return}\ s;}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00018}00018\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00019}00019\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00021}\mbox{\hyperlink{classAuthenticator_a9f92323aa7456cb0519c3d0f01bce91b}{00021}}\ std::string\ \mbox{\hyperlink{classAuthenticator_a9f92323aa7456cb0519c3d0f01bce91b}{Authenticator::calculateSHA1}}(\textcolor{keyword}{const}\ std::string\&\ data)\ \{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00022}00022\ \ \ \ \ uint32\_t\ h[5]\ =\ \{0x67452301,\ 0xEFCDAB89,\ 0x98BADCFE,\ 0x10325476,\ 0xC3D2E1F0\};}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00024}00024\ \ \ \ \ std::vector<uint8\_t>\ msg(data.begin(),\ data.end());}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keyword}{const}\ uint64\_t\ bitLen\ =\ \textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(data.size())\ *\ 8;}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00026}00026\ \ \ \ \ msg.push\_back(0x80);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00027}00027\ \ \ \ \ \textcolor{keywordflow}{while}\ (msg.size()\ \%\ 64\ !=\ 56)\ msg.push\_back(0);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00028}00028\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 7;\ i\ >=\ 0;\ -\/-\/i)\ msg.push\_back(\textcolor{keyword}{static\_cast<}uint8\_t\textcolor{keyword}{>}(bitLen\ >>\ (i\ *\ 8)));}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ off\ =\ 0;\ off\ <\ msg.size();\ off\ +=\ 64)\ \{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ uint32\_t\ w[80];}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 16;\ ++i)}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ w[i]\ =\ (uint32\_t(msg[off\ +\ 4*i])\ <<\ 24)\ |\ (uint32\_t(msg[off\ +\ 4*i\ +\ 1])\ <<\ 16)\ |}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint32\_t(msg[off\ +\ 4*i\ +\ 2])\ <<\ 8)\ |\ \ uint32\_t(msg[off\ +\ 4*i\ +\ 3]);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 16;\ i\ <\ 80;\ ++i)}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ w[i]\ =\ rol(w[i-\/3]\ \string^\ w[i-\/8]\ \string^\ w[i-\/14]\ \string^\ w[i-\/16],\ 1);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ uint32\_t\ a\ =\ h[0],\ b\ =\ h[1],\ c\ =\ h[2],\ d\ =\ h[3],\ e\ =\ h[4];}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 80;\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ f,\ k;}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00041}00041\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \ \ \ \ \ (i\ <\ 20)\ \{\ f\ =\ (b\ \&\ c)\ |\ (\string~b\ \&\ d);\ \ \ \ \ \ \ \ \ \ k\ =\ 0x5A827999;\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00042}00042\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (i\ <\ 40)\ \{\ f\ =\ b\ \string^\ c\ \string^\ d;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ k\ =\ 0x6ED9EBA1;\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (i\ <\ 60)\ \{\ f\ =\ (b\ \&\ c)\ |\ (b\ \&\ d)\ |\ (c\ \&\ d);\ k\ =\ 0x8F1BBCDC;\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00044}00044\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \ \ \ \ \ \ \ \ \ \ \ \ \{\ f\ =\ b\ \string^\ c\ \string^\ d;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ k\ =\ 0xCA62C1D6;\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ tmp\ =\ rol(a,\ 5)\ +\ f\ +\ e\ +\ k\ +\ w[i];}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ e\ =\ d;\ d\ =\ c;\ c\ =\ rol(b,\ 30);\ b\ =\ a;\ a\ =\ tmp;}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ h[0]\ +=\ a;\ h[1]\ +=\ b;\ h[2]\ +=\ c;\ h[3]\ +=\ d;\ h[4]\ +=\ e;}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00049}00049\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00051}00051\ \ \ \ \ \textcolor{keywordtype}{char}\ buf[41];}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00052}00052\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 5;\ ++i)\ std::snprintf(buf\ +\ 8*i,\ 9,\ \textcolor{stringliteral}{"{}\%08X"{}},\ h[i]);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keywordflow}{return}\ std::string(buf,\ 40);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00054}00054\ \}}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00056}\mbox{\hyperlink{classAuthenticator_a455b49466ebe66c595c1f9825595fdb0}{00056}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classAuthenticator_a455b49466ebe66c595c1f9825595fdb0}{Authenticator::authenticate}}(\textcolor{keyword}{const}\ std::string\&\ login,\ \textcolor{keyword}{const}\ std::string\&\ salt16,}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ hashHex)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00058}00058\ \ \ \ \ std::string\ password;}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00059}00059\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{classAuthenticator_a0a4b1ceeda18304405a969266dfb1362}{db\_}}.\mbox{\hyperlink{classUserDatabase_a9bf5fc6438bbb6e4451dc39c8abb28f5}{findUser}}(login,\ password))}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classAuthError}{AuthError}}(\textcolor{stringliteral}{"{}Пользователь\ не\ найден:\ "{}}\ +\ login);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00062}00062\ \ \ \ \ \textcolor{keywordflow}{if}\ (salt16.size()\ !=\ 16\ ||\ !isHex(salt16)\ ||\ hashHex.size()\ !=\ 40\ ||\ !isHex(hashHex))}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classAuthError}{AuthError}}(\textcolor{stringliteral}{"{}Некорректный\ формат\ соли\ или\ хэша,\ пользователь:\ "{}}\ +\ login);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00065}00065\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classAuthenticator_a9f92323aa7456cb0519c3d0f01bce91b}{calculateSHA1}}(toUpper(salt16)\ +\ password)\ !=\ toUpper(hashHex))}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classAuthError}{AuthError}}(\textcolor{stringliteral}{"{}Неверный\ пароль,\ пользователь:\ "{}}\ +\ login);}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{Authenticator_8cpp_source_l00068}00068\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,16 @@
+<map id="UserDatabase.h" name="UserDatabase.h">
+<area shape="rect" id="Node000001" title="База клиентов (логин:пароль)" alt="" coords="139,5,266,31"/>
+<area shape="rect" id="Node000002" href="$Authenticator_8h.html" title="Аутентификация клиентов" alt="" coords="43,79,165,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,41,122,81,119,76,174,36"/>
+<area shape="rect" id="Node000004" href="$Server_8h.html" title="Главный модуль сервера" alt="" coords="165,152,240,177"/>
+<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="205,45,205,152,200,152,200,45"/>
+<area shape="rect" id="Node000007" href="$UserDatabase_8cpp.html" title=" " alt="" coords="240,79,381,104"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="233,36,294,76,292,81,230,40"/>
+<area shape="rect" id="Node000003" href="$Authenticator_8cpp.html" title=" " alt="" coords="5,152,141,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="96,118,81,153,76,151,91,116"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="132,110,188,150,185,154,129,114"/>
+<area shape="rect" id="Node000005" href="$Server_8cpp.html" title=" " alt="" coords="103,225,193,251"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="187,190,159,227,155,224,183,187"/>
+<area shape="rect" id="Node000006" href="$main_8cpp.html" title="Точка входа программы" alt="" coords="217,225,300,251"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="223,187,252,224,248,227,218,190"/>
+</map>
